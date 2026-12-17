@@ -1,0 +1,70 @@
+{
+  "title": "Tagihan kecil bocor tiap bulan? Audit langganan digital",
+  "project": "",
+  "article": "audit-langganan-digital",
+  "lang": "id",
+  "accent": "coral",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Keuangan keluarga",
+        "heading": "Tagihan kecil, totalnya sering lolos",
+        "body": "Temukan langganan dari mutasi dan email, cek tanggal perpanjangan, lalu pilih mana yang dipakai terus, diturunkan paketnya, atau dihentikan.",
+        "art": "/assets/blog/ill-audit-langganan-digital.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Cek tagihan tahunan juga",
+        "caption": "Lihat mutasi, email dan akun penyedia layanan.",
+        "art": "/assets/blog/content/ill-audit-langganan-digital-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Temukan semua langganan",
+        "caption": "",
+        "art": "/assets/carousels/info-audit-langganan-digital-a.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "Rp300.000",
+        "label": "Setahun untuk contoh satu langganan",
+        "body": "Rp25.000 per bulan selama 12 bulan jika harganya tetap."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Pilih keputusan sebelum jatuh tempo",
+        "caption": "",
+        "art": "/assets/carousels/info-audit-langganan-digital-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Periksa tanggal perpanjangan",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Rp25 ribu per bulan kelihatan kecil sampai ditambah ke tagihan lain. Coba audit mutasi dan email, lalu tandai tanggal perpanjangannya. Simpan daftar cek untuk akhir bulan.",
+  "hashtags": [
+    "prcuisa",
+    "langganan",
+    "anggaran",
+    "celengan"
+  ],
+  "linkedin": "",
+  "videoIdea": "Perlihatkan beberapa tagihan kecil muncul satu per satu, jumlahkan pada kalender tahunan, lalu tunjukkan perpanjangan yang dilingkari."
+}

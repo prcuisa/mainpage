@@ -1,0 +1,81 @@
+{
+  "title": "QR WiFi untuk tamu",
+  "project": "qrcraft",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tips QR",
+        "heading": "Tamu nggak perlu tanya password WiFi lagi",
+        "body": "Bikin QR WiFi sekali, tempel di meja, beres.",
+        "art": "/assets/carousels/ill-qr-wifi-cafe.webp"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "eyebrow": "Cara kerjanya",
+        "heading": "Scan, langsung konek",
+        "body": "QR WiFi menyimpan nama jaringan, jenis keamanan dan password. Kamera HP membacanya dan menawarkan untuk langsung tersambung.",
+        "art": "/assets/carousels/ill-qr-wifi-connect.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "Langkah",
+        "heading": "Buat dalam 1 menit",
+        "steps": [
+          "Buka QRcraft, pilih jenis WiFi",
+          "Isi nama WiFi (SSID) dan password",
+          "Pilih gaya dan warna",
+          "Unduh, cetak, tempel"
+        ],
+        "art": "/assets/carousels/ill-qr-wifi-flow.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Cocok untuk",
+        "heading": "Pasang di mana?",
+        "points": [
+          "Kafe dan restoran",
+          "Kamar kos dan homestay",
+          "Ruang tunggu kantor dan klinik",
+          "Rumah, untuk keluarga yang datang"
+        ],
+        "art": "/assets/carousels/ill-qr-wifi-places.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "warning",
+        "heading": "Ganti password? Buat QR baru",
+        "body": "QR WiFi menyimpan password-nya langsung, jadi cetak ulang setiap kali password diganti.",
+        "art": "/assets/carousels/ill-qr-wifi-new-password.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Bikin QR WiFi gratis",
+        "body": "Tanpa daftar, langsung di browser.",
+        "link": "qr.prcuisa.com",
+        "art": "/assets/carousels/ill-qr-wifi-free.webp"
+      }
+    }
+  ],
+  "caption": "Capek ditanya \"password WiFi-nya apa?\" 😅 Bikin QR WiFi sekali, tamu tinggal scan dan langsung konek. Gratis di QRcraft.",
+  "hashtags": [
+    "qrcode",
+    "wifi",
+    "kafe",
+    "umkm",
+    "tipsbisnis",
+    "prcuisa"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "Sony WH-CH520 — headphone 50 jam",
+  "project": "",
+  "article": "sony-wh-ch520-wireless-headphones",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Gear kerja",
+        "heading": "Headphone wireless yang baterainya tahan seminggu",
+        "body": "Sony WH-CH520: ringan, 2 perangkat sekaligus, ada mic.",
+        "art": "/assets/carousels/ill-sony-wh-ch520.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "50 jam",
+        "label": "Baterai sekali cas",
+        "body": "Dicas sekitar 3 menit sudah dapat sekitar 1,5 jam mendengarkan.",
+        "art": "/assets/carousels/ill-sony-battery.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Fiturnya",
+        "heading": "Yang bikin enak dipakai harian",
+        "points": [
+          "Multipoint: laptop dan HP sekaligus",
+          "Mic bawaan untuk telepon dan meeting",
+          "Equalizer di aplikasi Headphones Connect",
+          "Ringan, sekitar 147 gram",
+          "Cas pakai USB-C"
+        ],
+        "art": "/assets/carousels/ill-sony-multipoint.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Jujur aja",
+        "heading": "Yang perlu kamu tahu",
+        "points": [
+          "Tanpa active noise cancelling",
+          "On-ear: menempel di atas telinga",
+          "Tanpa colokan 3,5 mm, Bluetooth saja"
+        ],
+        "art": "/assets/carousels/ill-sony-tradeoffs.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Cocok untuk siapa?",
+        "body": "Pelajar, pekerja remote dan komuter yang butuh headset ringan untuk kelas, meeting dan musik. Sering naik pesawat? Pilih yang ada ANC.",
+        "art": "/assets/carousels/ill-sony-who.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "Sebelum checkout",
+        "heading": "Biar nggak nyesel",
+        "steps": [
+          "Beli di toko resmi atau tepercaya",
+          "Cek pilihan warna",
+          "Install Headphones Connect setelah pairing",
+          "Update firmware dan atur equalizer"
+        ],
+        "art": "/assets/carousels/ill-sony-checklist.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Cek harga terbaru",
+        "body": "Ulasan lengkap dan link belanja ada di artikelnya.",
+        "link": "prcuisa.com/blog/sony-wh-ch520-wireless-headphones",
+        "art": "/assets/carousels/ill-sony-price.webp"
+      }
+    }
+  ],
+  "caption": "Cari headphone wireless buat kerja, kuliah dan meeting yang baterainya awet? 🎧\n\nSony WH-CH520: baterai sampai 50 jam, ringan, bisa nyambung ke laptop dan HP sekaligus, ada mic buat telepon. Kekurangannya juga kami tulis jujur.\n\nGeser buat lihat fitur dan cocok untuk siapa 👉\n\nLink belanja ada di artikel (link affiliate).",
+  "hashtags": [
+    "sonywhch520",
+    "headphonewireless",
+    "headphonebluetooth",
+    "wfhsetup",
+    "gearkerja",
+    "rekomendasiheadphone",
+    "prcuisa"
+  ]
+}

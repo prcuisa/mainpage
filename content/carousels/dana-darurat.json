@@ -1,0 +1,79 @@
+{
+  "title": "Dana darurat: berapa idealnya?",
+  "project": "celengan",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Keuangan keluarga",
+        "heading": "Dana darurat: berapa yang kamu butuhkan?",
+        "body": "Hitung angka targetmu dalam 3 langkah.",
+        "art": "/assets/carousels/ill-dana-darurat-cover.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Patokan umum",
+        "heading": "Target dana darurat",
+        "points": [
+          "Lajang: 3–6× pengeluaran bulanan",
+          "Menikah: 6–9× pengeluaran bulanan",
+          "Punya anak / freelance: 9–12×"
+        ],
+        "art": "/assets/carousels/ill-dana-darurat-target.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "Rp24 jt",
+        "label": "Contoh: pengeluaran Rp4 juta",
+        "body": "Keluarga tanpa anak, target 6 bulan = Rp24 juta.",
+        "art": "/assets/carousels/ill-dana-darurat-months.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "Cara mengumpulkan",
+        "heading": "Pelan-pelan tapi pasti",
+        "steps": [
+          "Hitung pengeluaran wajib per bulan",
+          "Tetapkan target sesuai kondisi",
+          "Sisihkan otomatis di awal bulan",
+          "Simpan terpisah, mudah dicairkan"
+        ],
+        "art": "/assets/carousels/ill-dana-darurat-steps.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "warning",
+        "heading": "Bukan untuk liburan",
+        "body": "Dana darurat hanya untuk kejadian tak terduga: sakit, kehilangan kerja, perbaikan mendesak.",
+        "art": "/assets/carousels/ill-dana-darurat-not-holiday.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Pantau progresnya",
+        "body": "Buat target tabungan di Celengan.",
+        "link": "cashflow.prcuisa.com",
+        "art": "/assets/carousels/ill-dana-darurat-progress.webp"
+      }
+    }
+  ],
+  "caption": "Dana darurat itu bukan soal kaya atau nggak, tapi soal tenang. Patokannya 3–12× pengeluaran bulanan, tergantung kondisimu. Udah sampai berapa bulan punyamu? 🛟",
+  "hashtags": [
+    "danadarurat",
+    "keuangankeluarga",
+    "menabung",
+    "financialplanning",
+    "prcuisa"
+  ]
+}

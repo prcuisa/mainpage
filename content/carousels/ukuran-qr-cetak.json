@@ -1,0 +1,80 @@
+{
+  "title": "Ukuran QR code untuk dicetak",
+  "project": "qrcraft",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tips cetak",
+        "heading": "Ukuran QR code yang aman untuk dicetak",
+        "body": "Biar nggak buang biaya cetak ulang.",
+        "art": "/assets/carousels/ill-qr-print-ruler.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Patokan ukuran",
+        "heading": "Minimal segini",
+        "points": [
+          "Kartu nama: 2–2,5 cm",
+          "Stiker kemasan: 2,5–3 cm",
+          "Standee meja / menu: 5–8 cm",
+          "Poster A3: 10–15 cm",
+          "Banner: hitung dari jarak scan"
+        ],
+        "art": "/assets/carousels/ill-qr-print-sizes.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "1:10",
+        "label": "Rumus jarak",
+        "body": "Lebar QR ≈ jarak scan ÷ 10. Banner dibaca dari 3 meter? QR minimal 30 cm.",
+        "art": "/assets/carousels/ill-qr-print-distance.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Format file",
+        "heading": "Supaya tajam",
+        "points": [
+          "Unduh SVG untuk cetak besar",
+          "PNG minimal 1000 px untuk cetak kecil",
+          "Sisakan margin putih 4 kotak QR"
+        ],
+        "art": "/assets/carousels/ill-qr-print-sharp.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Pendekkan isinya",
+        "body": "Link pendek = piksel lebih besar = lebih mudah discan dari jauh.",
+        "art": "/assets/carousels/ill-qr-print-short-link.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Unduh QR siap cetak",
+        "body": "PNG resolusi tinggi atau SVG di QRcraft.",
+        "link": "qr.prcuisa.com",
+        "art": "/assets/carousels/ill-qr-print-download.webp"
+      }
+    }
+  ],
+  "caption": "Sebelum cetak stiker, menu atau banner, cek ukuran QR-nya dulu. Patokan gampangnya: lebar QR ≈ jarak scan ÷ 10. Simpan biar nggak salah cetak 📌",
+  "hashtags": [
+    "qrcode",
+    "percetakan",
+    "umkm",
+    "packaging",
+    "prcuisa"
+  ]
+}

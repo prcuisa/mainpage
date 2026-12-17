@@ -1,0 +1,83 @@
+---
+title: 'Case study: rebuilding Markets from a static dashboard into a typed trading terminal'
+excerpt: >-
+  How Markets was built: moving a minified vanilla-JS crypto dashboard to
+  Next.js and strict TypeScript, a deterministic and tested signal engine, an
+  AI analyst that can only downgrade, tokenized US stocks and a free Academy.
+draft: false
+publishedAt: '2026-12-09'
+featured: false
+cover: /assets/blog/ill-markets-case-study.webp
+coverAlt: A candlestick chart inspected with a magnifying glass, beside a balance scale and a shield
+tags:
+  - Markets
+  - Case study
+  - Build log
+seoTitle: 'Markets Case Study: From Static Dashboard to Typed Trading Terminal'
+seoDescription: >-
+  How Markets was rebuilt on Next.js and strict TypeScript: tested indicators,
+  a deterministic signal engine, a guarded AI analyst and a free Academy.
+---
+**Markets** is a crypto and tokenized US stocks terminal at markets.prcuisa.com: market breadth, a scanner, charts with 32 free indicators, rule-based signals and an Academy. It started life as something much smaller. This is the story of the rebuild.
+
+![Markets chart page with candles, indicators and a rule-based signal](/assets/projects/markets-chart.webp)
+
+{% callout tone="warning" title="Analysis and learning only" %}
+Markets runs in paper mode. Live trading is not available and cannot be switched on by configuration. Signals are heuristics, not financial advice.
+{% /callout %}
+
+## Where it started
+
+The first version was a static dashboard: minified vanilla JavaScript in a `public/` folder that called Binance, CoinGecko and TradingView widgets straight from the browser. It worked, but an audit found real problems:
+
+- **No sources, no types, no tests**, only minified files.
+- **Prices below 1 were cut to 6 decimals**, so micro-cap tokens showed `0`.
+- **Relative volume counted as a vote for both BUY and SELL.**
+- **The signal engine was copied** between the dashboard and a Telegram bot.
+
+The old dashboard and bot were kept untouched under `legacy/` for reference, and the strategy logic was ported into typed, tested modules with those defects fixed.
+
+## Design principles
+
+1. **Pure domain code.** Indicators, strategy and risk are plain TypeScript with no network calls and no hidden clock, so the same input always gives the same signal.
+2. **Adapters at the edges.** Binance, Bybit and OKX sit behind one provider interface and every payload is checked with zod, so a new exchange is one new adapter.
+3. **Server-only secrets.** Environment, rate limiting and logging live in server modules that client code cannot import, and a test enforces it.
+4. **AI that can only say "wait".** The optional Claude analyst receives an already computed signal and may agree or downgrade it to WAIT. It never touches execution.
+5. **Paper and live are separate by construction**, down to a database constraint.
+
+## Architecture
+
+![Markets overview](/assets/projects/markets-overview.webp)
+
+| Layer | Choice |
+|---|---|
+| App | Next.js 16 App Router, React 19, TypeScript 5.9 strict, Tailwind CSS 4 |
+| Charts | TradingView Lightweight Charts 5 |
+| State and data | TanStack Query, Zustand, zod validation |
+| Accounts and wallets | Supabase (magic link, OAuth, TOTP), read-only EVM and Solana wallets linked by signature |
+| Infrastructure | Upstash Redis rate limiting, a candle ingestion endpoint for a scheduler, 26 tables with row-level security |
+| Quality | Vitest, PGlite for database tests, and one `npm run check` gate: typecheck, lint, tests and build |
+
+## The signal pipeline
+
+Every signal goes through the same steps: provider data is validated, unclosed candles are dropped, gaps, bad OHLC values and stale data are rejected, indicators are computed, then gates check volatility, liquidity, spread and net reward-to-risk after costs. The result is a structured BUY, SELL or WAIT with entry, stop, target, reasoning, invalidation and timestamps. Its score is **rule agreement, not a probability of profit**, and the interface says so.
+
+![Markets signal panel](/assets/projects/markets-signal.webp)
+
+## Beyond signals
+
+- **32 indicators, all free:** from moving averages and VWAP to Ichimoku, Supertrend and an auto-Fibonacci built on ZigZag swings, with accuracy pinned by tests against textbook definitions.
+- **US Stocks:** around 470 tokenized US stocks and ETFs, with charts, a 4-hour signal and key stats, cached on the server to respect API limits.
+- **Academy:** 16 interactive lessons in Bahasa Indonesia, chart practice on real history and a trade simulator where you drag stop and target and replay the outcome.
+
+![Markets Academy](/assets/projects/markets-academy.webp)
+
+## What I learned
+
+1. **Port, then fix, then extend.** Turning minified code into typed modules first made the hidden bugs visible.
+2. **Determinism makes trust possible.** When time and data are inputs, a signal can be reproduced and tested.
+3. **Constrain the AI.** Letting a model only agree or downgrade keeps it useful without letting it invent trades.
+
+{% button label="Open Markets" href="https://markets.prcuisa.com" /%}
+
+See every screen in the [Markets UI tour](/blog/markets-ui-tour) or the [project page](/projects/markets).

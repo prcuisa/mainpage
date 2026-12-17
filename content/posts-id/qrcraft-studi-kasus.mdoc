@@ -1,0 +1,73 @@
+---
+title: 'Studi kasus: membangun QRcraft, desainer QR tanpa server sama sekali'
+article: qrcraft-case-study
+excerpt: >-
+  Cerita di balik QRcraft: generator QR code lengkap yang 100% jalan di browser,
+  tiga file dan satu library, sepuluh jenis isi, gradasi dan logo, plus desain
+  ulang yang menyelaraskannya dengan brand PRCUISA.
+seoTitle: 'Studi Kasus QRcraft: Desainer QR Code di Sisi Client'
+seoDescription: >-
+  Cara QRcraft dibangun: desainer QR code dengan HTML, CSS dan JavaScript biasa,
+  jalan sepenuhnya di browser tanpa backend, pelacakan atau daftar akun.
+---
+**QRcraft** di qr.prcuisa.com membuat QR code bergaya untuk link, WhatsApp, Wi-Fi, kontak, lokasi dan acara. Pilihan utamanya justru apa yang tidak ada: tanpa server, tanpa akun dan tanpa pelacakan. Begini cara membangunnya.
+
+![Beranda QRcraft dengan pilihan jenis konten dan pratinjau QR langsung](/assets/projects/qrcraft-hero.webp)
+
+## Masalahnya
+
+Bikin QR code kedengarannya sepele, tapi banyak generator gratis menyembunyikan tombol unduh di balik daftar akun, menambah watermark, atau melewatkan link kamu lewat short URL mereka sehingga kodenya mati saat langganan habis. Buat pemilik kafe yang mau cetak QR Wi-Fi, itu kebalikan dari yang dibutuhkan.
+
+## Tujuan
+
+- **Gratis selamanya:** tanpa paywall, tanpa akun, tanpa watermark.
+- **Privat:** yang kamu ketik dan logo yang kamu unggah tidak pernah keluar dari perangkat.
+- **Siap cetak:** PNG, SVG, JPEG atau WebP sampai 1024 px.
+- **Nol perawatan:** situs statis yang gratis di-host.
+
+## Arsitektur
+
+Seluruh aplikasinya tiga file: `index.html`, `styles.css` dan `app.js`, plus library open-source `qr-code-styling` dari CDN. Tanpa build dan tanpa dependensi yang perlu di-install. Di-deploy sebagai situs statis di Vercel.
+
+| Urusan | Cara menanganinya |
+|---|---|
+| Encoding | Tiap dari 10 jenis isi membuat payload yang tepat: string `WIFI:`, vCard, link `geo:`, acara kalender, link `wa.me` |
+| Rendering | `qr-code-styling` menggambar ke canvas atau SVG di browser |
+| Gaya | Enam bentuk piksel, gaya sudut terpisah, warna solid atau gradasi, latar transparan |
+| Logo | Diunggah dan digambar lokal, ukurannya bisa diatur, ada opsi menyembunyikan piksel di belakangnya |
+| Ekspor | Unduh PNG, SVG, JPEG atau WebP, atau salin gambar ke clipboard |
+| Preferensi | Tema terang atau gelap disimpan di browser |
+
+![QR WhatsApp dengan preset PRCUISA di QRcraft](/assets/projects/qrcraft-whatsapp.webp)
+
+## Bagian tersulit
+
+### QR bergaya yang tetap bisa dipindai
+
+Gradasi, piksel bulat dan logo di tengah semuanya melawan keterbacaan. Pengaturan bawaannya condong aman: kontras kuat, koreksi error bisa naik sampai H saat pakai logo, dan margin (quiet zone) di sekeliling kode. Catatan di samping preview mengingatkan untuk memindai dulu sebelum mencetak.
+
+### Preset sebagai titik awal
+
+Kebanyakan orang tidak mau mengatur enam kontrol. Delapan preset (PRCUISA, Classic, Rounded, Dots, Electric, Coral, Lime dan Mono) memberi hasil bagus dengan sekali ketuk, dan semuanya tetap bisa diubah sesudahnya.
+
+![QR Wi-Fi dengan gradasi Electric di QRcraft](/assets/projects/qrcraft-wifi-electric.webp)
+
+### Desain ulang tanpa tulis ulang
+
+Versi pertama rilis pertengahan 2025. Di Desember 2026 tampilannya dibangun ulang mengikuti sistem brand PRCUISA (teal, electric dan lime, Space Grotesk dan Inter, tema terang dan gelap, logo dan animasi dari prcuisa.com), sementara intinya tetap tiga file yang sama.
+
+## Yang sudah jadi
+
+- 10 jenis isi, 8 preset, gradasi, logo, ukuran 160 sampai 1024 px dan koreksi error L, M, Q atau H.
+- Ekspor ke empat format atau clipboard, di desktop dan HP.
+- Tanpa backend, tanpa pelacakan dan tanpa daftar, live di [qr.prcuisa.com](https://qr.prcuisa.com).
+
+## Pelajaran
+
+1. **Stack paling kecil sering sudah cukup.** Tiga file dan satu library menyelesaikan semuanya, tanpa ada yang perlu ditambal atau dibayar.
+2. **Privasi paling mudah kalau tidak ada yang dikumpulkan.** Mengerjakan semuanya di perangkat menghapus pertanyaannya sama sekali.
+3. **Default yang baik mengalahkan opsi yang banyak.** Preset dan pengaturan aman lebih penting dari satu slider lagi.
+
+{% button label="Bikin QR code" href="https://qr.prcuisa.com" /%}
+
+Lihat semua tampilannya di [tur tampilan QRcraft](/blog/qrcraft-ui-tour) atau [halaman proyek](/projects/qrcraft).

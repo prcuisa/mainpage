@@ -1,0 +1,74 @@
+{
+  "title": "Barang pindah rak terus? Bikin label QR inventaris",
+  "project": "",
+  "article": "qr-label-inventaris-umkm",
+  "lang": "id",
+  "accent": "teal",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "QR & UMKM",
+        "heading": "Rak berubah, QR tetap kepakai",
+        "body": "Pakai label QR agar tim bisa mengenali barang, mengecek lokasi, dan mencatat perpindahan dari satu daftar. Mulai dari rak yang paling sering ditanya.",
+        "art": "/assets/blog/ill-qr-label-inventaris-umkm.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Kode barang ikut ke mana saja",
+        "caption": "ID tercetak tetap bekerja setelah rak berubah.",
+        "art": "/assets/blog/content/ill-qr-label-inventaris-umkm-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Apa yang masuk label?",
+        "caption": "",
+        "art": "/assets/carousels/info-qr-label-inventaris-umkm-a.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "QR & UMKM",
+        "heading": "Tes satu perpindahan",
+        "steps": [
+          "Scan kode barang",
+          "Ubah lokasi di daftar",
+          "Minta rekan menemukannya"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Sebelum cetak banyak",
+        "caption": "",
+        "art": "/assets/carousels/info-qr-label-inventaris-umkm-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Mulai dari satu rak",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Setiap pindah rak, label harus dicetak ulang? Coba pisahkan kode barang dari lokasi. Geser untuk lihat alur penempelan dan uji satu rak dulu. Panduannya ada di bio.",
+  "hashtags": [
+    "prcuisa",
+    "qr",
+    "inventaris",
+    "umkm"
+  ],
+  "linkedin": "",
+  "videoIdea": "Dua petugas mencari kotak yang pindah rak. Satu memindai label, menemukan catatan lokasi baru dan memperlihatkan kode yang masih sama."
+}

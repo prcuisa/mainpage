@@ -1,0 +1,71 @@
+{
+  "title": "Tagihan rutin yang sering kelupaan",
+  "project": "celengan",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Keuangan keluarga",
+        "heading": "8 tagihan yang sering bikin kaget",
+        "body": "Bukan karena mahal, tapi karena lupa dicatat.",
+        "art": "/assets/carousels/ill-tagihan-surprise.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Bulanan",
+        "heading": "Yang datang tiap bulan",
+        "points": [
+          "Langganan streaming dan aplikasi",
+          "Paket data dan internet rumah",
+          "Cicilan dan paylater",
+          "Iuran sampah, keamanan, kos"
+        ],
+        "art": "/assets/carousels/ill-tagihan-monthly.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Tahunan",
+        "heading": "Yang diam-diam datang",
+        "points": [
+          "Pajak kendaraan (STNK)",
+          "Asuransi dan BPJS",
+          "Perpanjangan domain dan hosting",
+          "Biaya sekolah dan daftar ulang"
+        ],
+        "art": "/assets/carousels/ill-tagihan-yearly.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Pecah jadi bulanan",
+        "body": "Tagihan tahunan Rp1,2 juta = sisihkan Rp100 ribu tiap bulan. Nggak kaget waktu jatuh tempo.",
+        "art": "/assets/carousels/ill-tagihan-split.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Semua tagihan di satu layar",
+        "body": "Celengan mengingatkan tagihan yang akan datang.",
+        "link": "cashflow.prcuisa.com",
+        "art": "/assets/carousels/ill-tagihan-reminder.webp"
+      }
+    }
+  ],
+  "caption": "Yang bikin dompet bocor sering bukan belanja besar, tapi tagihan kecil yang lupa dicatat. Cek berapa dari 8 ini yang kamu punya 👇",
+  "hashtags": [
+    "keuangankeluarga",
+    "tagihan",
+    "budgeting",
+    "menabung",
+    "prcuisa"
+  ]
+}

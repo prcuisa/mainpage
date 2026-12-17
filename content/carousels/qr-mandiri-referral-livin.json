@@ -1,0 +1,95 @@
+{
+  "title": "QR Mandiri — QR referral Livin'",
+  "project": "qr-mandiri",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Banking utility",
+        "heading": "Kode referral Livin' jadi QR",
+        "body": "Biar teman tinggal scan, nggak perlu ketik kode.",
+        "image": "/assets/carousels/qr-mandiri-landing.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "3",
+        "label": "langkah, langsung jadi QR",
+        "body": "Pilih produk, isi kode referral, bagikan."
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "Cara pakai",
+        "heading": "Caranya",
+        "steps": [
+          "Pilih produk Livin' by Mandiri",
+          "Masukkan kode referral kamu",
+          "Bagikan atau download QR-nya"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Langkah 1",
+        "heading": "Pilih produknya",
+        "caption": "Satu kartu untuk tiap produk Livin'.",
+        "image": "/assets/carousels/qr-mandiri-pilih.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Langkah 2",
+        "heading": "Isi kode referral",
+        "caption": "Format dicek saat mengetik.",
+        "image": "/assets/carousels/qr-mandiri-isi-data.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Produk",
+        "heading": "Produk yang tersedia",
+        "points": [
+          "Pembukaan rekening (MGM)",
+          "Tabungan valas (Valas)",
+          "Tabungan berencana (MTR)",
+          "Produk investasi"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Tampilan",
+        "heading": "Siap dipajang di toko atau dibagikan di chat",
+        "caption": "",
+        "image": "/assets/carousels/qr-mandiri-hasil.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Bikin QR referral kamu",
+        "body": "Gratis, langsung di browser.",
+        "link": ""
+      }
+    }
+  ],
+  "caption": "Punya kode referral Livin' by Mandiri? Ubah jadi QR dalam 3 langkah 📲\n\nPilih produk, masukkan kode referral, lalu bagikan QR-nya. Tersedia untuk pembukaan rekening, valas, tabungan berencana dan investasi.\n\nSimpan post ini dan bagikan ke teman yang mau buka rekening 👇",
+  "hashtags": [
+    "livinbymandiri",
+    "mandiri",
+    "referral",
+    "qrcode",
+    "bukarekening",
+    "tabungan",
+    "prcuisa"
+  ]
+}

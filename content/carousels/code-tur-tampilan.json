@@ -1,0 +1,85 @@
+{
+  "title": "Code — tur tampilan",
+  "project": "code",
+  "article": "code-ui-tour",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tur tampilan",
+        "heading": "Ngoding di iPad, begini tampilannya",
+        "body": "Editor ala VS Code yang jalan di browser.",
+        "image": "/assets/carousels/code-editor.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "01 · Welcome",
+        "heading": "Semua cara untuk mulai",
+        "caption": "File baru, template, ZIP, clone GitHub, atau tanya AI agent.",
+        "image": "/assets/carousels/code-welcome.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "02 · Editor",
+        "heading": "Kode di kiri, hasil di kanan",
+        "caption": "Live preview langsung berubah saat mengetik, plus console.",
+        "image": "/assets/carousels/code-editor.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Di dalamnya",
+        "heading": "Yang kamu dapat",
+        "points": [
+          "Explorer, tab & command palette",
+          "Terminal dan AI agent (Gemini, Claude, GPT, Ollama)",
+          "Format Prettier & multi-cursor",
+          "Jalan offline, file tersimpan di perangkatmu"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "03 · Tentang",
+        "heading": "Pasang seperti aplikasi",
+        "caption": "Install ke Home Screen, lengkap dengan panduan coding di iPad & HP.",
+        "image": "/assets/carousels/code-tentang.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Di HP",
+        "heading": "Ngoding dari HP juga bisa",
+        "caption": "Ada baris tombol simbol: kurung, kutip, tab dan panah.",
+        "image": "/assets/carousels/code-mobile.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Mulai ngoding sekarang",
+        "body": "Gratis, langsung di browser.",
+        "link": "code.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Tur tampilan Code: editor ala VS Code yang jalan di browser 💻\n\nLayar sambutan, editor dengan live preview, terminal, AI agent dan integrasi GitHub. Dibuat untuk iPad, nyaman juga di HP dan laptop.\n\nGeser untuk lihat tiap layarnya 👉",
+  "hashtags": [
+    "coding",
+    "ngoding",
+    "ipad",
+    "webdev",
+    "vscode",
+    "belajarcoding",
+    "prcuisa"
+  ]
+}

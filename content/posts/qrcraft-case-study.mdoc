@@ -1,0 +1,81 @@
+---
+title: 'Case study: building QRcraft, a QR designer with no server at all'
+excerpt: >-
+  How QRcraft was built: a full QR code generator that runs 100% in the browser,
+  three files and one library, ten content types, gradients and logos, and a
+  redesign that brought it in line with the PRCUISA brand.
+draft: false
+publishedAt: '2026-12-09'
+featured: false
+cover: /assets/blog/ill-qrcraft-case-study.webp
+coverAlt: A stylised QR pattern on a design canvas, surrounded by colour swatches, a brush and shape options
+tags:
+  - QRcraft
+  - Case study
+  - Build log
+seoTitle: 'QRcraft Case Study: A Client-Side QR Code Designer'
+seoDescription: >-
+  How QRcraft was built: a QR code designer in plain HTML, CSS and JavaScript,
+  running fully in the browser with no backend, tracking or sign-up.
+---
+**QRcraft** at qr.prcuisa.com makes styled QR codes for links, WhatsApp, Wi-Fi, contacts, locations and events. Its defining choice is what it leaves out: there is no server, no account and no tracking. This is how it was built.
+
+![QRcraft home with the content type picker and a live QR preview](/assets/projects/qrcraft-hero.webp)
+
+## The problem
+
+Making a QR code sounds trivial, yet many free generators hide the download behind a sign-up, add a watermark, or route your link through their own short URL so the code stops working when the subscription ends. For a café owner printing a Wi-Fi code, that is the opposite of what they need.
+
+## Goals
+
+- **Free forever:** no paywall, no account, no watermark.
+- **Private:** what you type and the logo you upload never leave the device.
+- **Print ready:** PNG, SVG, JPEG or WebP up to 1024 px.
+- **Zero maintenance:** a static site that costs nothing to host.
+
+## Architecture
+
+The whole app is three files: `index.html`, `styles.css` and `app.js`, plus the open-source `qr-code-styling` library loaded from a CDN. There is no build step and no dependency to install. It is deployed as a static site on Vercel.
+
+| Concern | How it is handled |
+|---|---|
+| Encoding | Each of the 10 content types builds the right payload: `WIFI:` strings, vCards, `geo:` links, calendar events, `wa.me` links |
+| Rendering | `qr-code-styling` draws to canvas or SVG in the browser |
+| Styling | Six pixel shapes, separate corner styles, solid or gradient colour, transparent background |
+| Logo | Uploaded and drawn locally, with size control and an option to hide the pixels behind it |
+| Export | Download as PNG, SVG, JPEG or WebP, or copy the image to the clipboard |
+| Preferences | Light or dark theme saved in the browser |
+
+![QRcraft WhatsApp QR with the PRCUISA preset](/assets/projects/qrcraft-whatsapp.webp)
+
+## The hard parts
+
+### Making styled codes still scan
+
+Gradients, rounded pixels and a logo in the middle all fight against readability. The defaults lean safe: strong contrast, error correction that can go up to H when a logo is used, and a margin (quiet zone) around the code. A note next to the preview reminds people to scan before printing.
+
+### Presets as a starting point
+
+Most people don't want to tune six controls. Eight presets (PRCUISA, Classic, Rounded, Dots, Electric, Coral, Lime and Mono) give a good-looking result in one tap, and every part stays editable afterwards.
+
+![QRcraft Wi-Fi QR with the Electric gradient](/assets/projects/qrcraft-wifi-electric.webp)
+
+### A redesign without a rewrite
+
+The first version shipped in mid-2025. In December 2026 the interface was rebuilt around the PRCUISA brand system (teal, electric and lime, Space Grotesk and Inter, light and dark themes, the logo and motion from prcuisa.com) while the core stayed the same three files.
+
+## What shipped
+
+- 10 content types, 8 presets, gradients, logos, sizes from 160 to 1024 px and error correction L, M, Q or H.
+- Export to four formats or the clipboard, on desktop and phone.
+- No backend, no tracking and no sign-up, live at [qr.prcuisa.com](https://qr.prcuisa.com).
+
+## What I learned
+
+1. **The smallest stack is often enough.** Three files and one library cover the whole job, with nothing to patch or pay for.
+2. **Privacy is easiest when there is nothing to collect.** Doing everything on the device removes the question entirely.
+3. **Good defaults beat more options.** Presets and safe settings matter more than another slider.
+
+{% button label="Make a QR code" href="https://qr.prcuisa.com" /%}
+
+See every screen in the [QRcraft UI tour](/blog/qrcraft-ui-tour) or the [project page](/projects/qrcraft).

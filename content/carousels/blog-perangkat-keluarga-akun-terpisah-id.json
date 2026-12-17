@@ -1,0 +1,74 @@
+{
+  "title": "Laptop dipakai serumah? Pisahkan akun sebelum dipinjam",
+  "project": "",
+  "article": "perangkat-keluarga-akun-terpisah",
+  "lang": "id",
+  "accent": "electric",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tips & Trik",
+        "heading": "Satu laptop, akun siapa terbuka?",
+        "body": "Atur akun berbeda untuk komputer keluarga, simpan dokumen bersama di tempat yang jelas, dan uji akses sebelum perangkat mulai dipakai bergantian.",
+        "art": "/assets/blog/ill-perangkat-keluarga-akun-terpisah.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Akun standar untuk pemakaian rutin",
+        "caption": "Simpan akses administrator untuk pengaturan perangkat.",
+        "art": "/assets/blog/content/ill-perangkat-keluarga-akun-terpisah-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Pilih tempat tiap akses",
+        "caption": "",
+        "art": "/assets/carousels/info-perangkat-keluarga-akun-terpisah-a.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Tips & Trik",
+        "heading": "Sepakati sebelum dipakai",
+        "points": [
+          "Buka akun komputer sendiri",
+          "Simpan file keluarga di folder bersama",
+          "Kunci sesi sebelum pindah tangan"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Tiga tes sebagai peminjam",
+        "caption": "",
+        "art": "/assets/carousels/info-perangkat-keluarga-akun-terpisah-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Uji dari akun peminjam",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Satu laptop dipakai kerja, belajar, dan nonton. Pernah buka browser lalu yang muncul malah akun orang lain? Coba pisahkan profil perangkat dan tentukan tempat file bersama. Checklist uji ada di bio.",
+  "hashtags": [
+    "prcuisa",
+    "perangkatkeluarga",
+    "akun",
+    "privasi"
+  ],
+  "linkedin": "",
+  "videoIdea": "Tampilkan laptop yang langsung membuka email pemilik. Ganti ke akun keluarga dan perlihatkan layar yang hanya memuat dokumen yang sudah dibagikan."
+}

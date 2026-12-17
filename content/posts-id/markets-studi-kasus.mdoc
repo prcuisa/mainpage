@@ -1,0 +1,76 @@
+---
+title: 'Studi kasus: membangun ulang Markets dari dashboard statis jadi terminal trading bertipe'
+article: markets-case-study
+excerpt: >-
+  Cerita di balik Markets: memindahkan dashboard kripto vanilla-JS yang
+  di-minify ke Next.js dan TypeScript strict, mesin sinyal yang deterministik
+  dan dites, analis AI yang hanya bisa menurunkan sinyal, saham AS ter-tokenisasi
+  dan Academy gratis.
+seoTitle: 'Studi Kasus Markets: Dari Dashboard Statis ke Terminal Trading Bertipe'
+seoDescription: >-
+  Cara Markets dibangun ulang di Next.js dan TypeScript strict: indikator yang
+  dites, mesin sinyal deterministik, analis AI yang dibatasi dan Academy gratis.
+---
+**Markets** adalah terminal kripto dan saham AS ter-tokenisasi di markets.prcuisa.com: market breadth, scanner, chart dengan 32 indikator gratis, sinyal berbasis aturan dan Academy. Awalnya jauh lebih kecil. Ini cerita pembangunan ulangnya.
+
+![Halaman grafik Markets dengan candle, indikator dan sinyal berbasis aturan](/assets/projects/markets-chart.webp)
+
+{% callout tone="warning" title="Hanya untuk analisis dan belajar" %}
+Markets berjalan dalam mode paper. Trading live tidak tersedia dan tidak bisa dinyalakan lewat konfigurasi. Sinyal adalah heuristik, bukan saran keuangan.
+{% /callout %}
+
+## Titik awalnya
+
+Versi pertama adalah dashboard statis: JavaScript vanilla yang di-minify di folder `public/`, memanggil Binance, CoinGecko dan widget TradingView langsung dari browser. Jalan, tapi audit menemukan masalah nyata:
+
+- **Tanpa source, tanpa tipe, tanpa tes**, hanya file yang di-minify.
+- **Harga di bawah 1 dipotong jadi 6 desimal**, jadi token micro-cap tampil `0`.
+- **Relative volume dihitung sebagai suara BUY sekaligus SELL.**
+- **Mesin sinyalnya disalin** antara dashboard dan bot Telegram.
+
+Dashboard dan bot lama disimpan utuh di `legacy/` sebagai referensi, lalu logika strateginya dipindah ke modul bertipe dan dites, dengan cacat-cacat tadi diperbaiki.
+
+## Prinsip desain
+
+1. **Kode domain yang murni.** Indikator, strategi dan risiko adalah TypeScript biasa tanpa panggilan jaringan dan tanpa jam tersembunyi, jadi input yang sama selalu menghasilkan sinyal yang sama.
+2. **Adapter di pinggir.** Binance, Bybit dan OKX ada di balik satu interface provider dan setiap payload dicek dengan zod, jadi exchange baru cukup satu adapter baru.
+3. **Rahasia hanya di server.** Environment, rate limiting dan logging ada di modul server yang tidak bisa di-import kode client, dan dijaga oleh tes.
+4. **AI yang hanya bisa bilang "tunggu".** Analis Claude yang opsional menerima sinyal yang sudah dihitung dan hanya boleh setuju atau menurunkannya ke WAIT. Tidak pernah menyentuh eksekusi.
+5. **Paper dan live dipisah sejak desain**, sampai ke constraint database.
+
+## Arsitektur
+
+![Overview Markets](/assets/projects/markets-overview.webp)
+
+| Lapisan | Pilihan |
+|---|---|
+| Aplikasi | Next.js 16 App Router, React 19, TypeScript 5.9 strict, Tailwind CSS 4 |
+| Chart | TradingView Lightweight Charts 5 |
+| State dan data | TanStack Query, Zustand, validasi zod |
+| Akun dan wallet | Supabase (magic link, OAuth, TOTP), wallet EVM dan Solana read-only yang ditautkan lewat tanda tangan |
+| Infrastruktur | Rate limiting Upstash Redis, endpoint ingest candle untuk scheduler, 26 tabel dengan row-level security |
+| Kualitas | Vitest, PGlite untuk tes database, dan satu gerbang `npm run check`: typecheck, lint, tes dan build |
+
+## Alur sinyal
+
+Setiap sinyal melewati langkah yang sama: data provider divalidasi, candle yang belum tutup dibuang, gap, OHLC yang rusak dan data basi ditolak, indikator dihitung, lalu gerbang mengecek volatilitas, likuiditas, spread dan reward-to-risk bersih setelah biaya. Hasilnya BUY, SELL atau WAIT yang terstruktur dengan entry, stop, target, alasan, invalidasi dan timestamp. Skornya adalah **kesepakatan aturan, bukan peluang untung**, dan tampilannya menyebut itu.
+
+![Panel sinyal Markets](/assets/projects/markets-signal.webp)
+
+## Lebih dari sinyal
+
+- **32 indikator, semua gratis:** dari moving average dan VWAP sampai Ichimoku, Supertrend dan auto-Fibonacci dari swing ZigZag, akurasinya dikunci tes terhadap definisi buku teks.
+- **Saham AS:** sekitar 470 saham dan ETF AS ter-tokenisasi, dengan chart, sinyal 4 jam dan statistik kunci, di-cache di server supaya hemat limit API.
+- **Academy:** 16 pelajaran interaktif berbahasa Indonesia, latihan chart di data historis nyata dan simulator trade tempat kamu menggeser stop dan target lalu memutar ulang hasilnya.
+
+![Academy Markets](/assets/projects/markets-academy.webp)
+
+## Pelajaran
+
+1. **Pindahkan, perbaiki, baru kembangkan.** Mengubah kode minify jadi modul bertipe lebih dulu membuat bug tersembunyi kelihatan.
+2. **Determinisme membuat sinyal bisa dipercaya.** Kalau waktu dan data jadi input, sinyal bisa direproduksi dan dites.
+3. **Batasi AI-nya.** Model yang hanya boleh setuju atau menurunkan tetap berguna tanpa bisa mengarang trade.
+
+{% button label="Buka Markets" href="https://markets.prcuisa.com" /%}
+
+Lihat semua tampilannya di [tur tampilan Markets](/blog/markets-ui-tour) atau [halaman proyek](/projects/markets).

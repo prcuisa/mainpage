@@ -1,0 +1,74 @@
+{
+  "title": "Antrean daftar ulang acara macet? Coba check-in QR",
+  "project": "",
+  "article": "qr-check-in-acara-warga",
+  "lang": "id",
+  "accent": "lime",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "QR & UMKM",
+        "heading": "Antrean numpuk di meja daftar?",
+        "body": "Bikin meja check-in acara dengan satu QR, formulir singkat, dan daftar manual cadangan. Uji dari HP peserta sebelum mencetak poster.",
+        "art": "/assets/blog/ill-qr-check-in-acara-warga.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Letakkan QR sebelum meja",
+        "caption": "Beri ruang orang untuk memindai dan jalur untuk bantuan.",
+        "art": "/assets/blog/content/ill-qr-check-in-acara-warga-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Alur check-in acara",
+        "caption": "",
+        "art": "/assets/carousels/info-qr-check-in-acara-warga-a.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "QR & UMKM",
+        "heading": "Latihan tiga tamu",
+        "steps": [
+          "Datang tanpa login panitia",
+          "Kirim jawaban dua kali",
+          "Coba datang tanpa internet"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Tes sebelum hari H",
+        "caption": "",
+        "art": "/assets/carousels/info-qr-check-in-acara-warga-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Uji sebelum cetak poster",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Panitia sudah pasang QR, tapi peserta masih berhenti di meja depan? Uji izin formulir, lokasi poster dan jalur manualnya sebelum hari H. Geser untuk cek alurnya dan buka panduan lewat bio.",
+  "hashtags": [
+    "prcuisa",
+    "qr",
+    "acara",
+    "komunitas"
+  ],
+  "linkedin": "",
+  "videoIdea": "Tampilkan antrean di depan poster yang meminta login. Panitia menguji ulang dari HP tamu, memperbaiki pengaturan formulir dan membuka jalur bantuan manual."
+}

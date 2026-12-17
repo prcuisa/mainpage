@@ -1,0 +1,95 @@
+---
+title: 'Case study: building Celengan, a shared cash book for families'
+excerpt: >-
+  How Celengan was built: the problem of one household with many wallets, the
+  choice of a single HTML file on free Firebase and Supabase plans, money rules
+  enforced in Postgres, and capturing transactions without typing.
+draft: false
+publishedAt: '2026-12-09'
+featured: false
+cover: /assets/blog/ill-celengan-case-study.webp
+coverAlt: A family gathered around a shared cash book, with income and expense cards syncing to a phone
+tags:
+  - Celengan
+  - Case study
+  - Build log
+seoTitle: 'Celengan Case Study: A Family Cash Book on Free Firebase and Supabase'
+seoDescription: >-
+  How Celengan was built: a family cash book PWA in one HTML file, Firebase
+  login, Supabase Postgres with row-level security, and auto-captured payments.
+---
+**Celengan** is a family cash book in Bahasa Indonesia: one book for the whole household, where everyone sees the same balances, budgets and bills. This is how it was built and why it looks the way it does.
+
+![Celengan home screen with the to-check inbox, total balance and daily spending chart](/assets/projects/celengan-beranda.webp)
+
+## The problem
+
+In many households money sits in several places at once: cash, two or three bank accounts, e-wallets, a credit card. Each person pays from a different one. At the end of the month nobody can answer a simple question: *how much do we actually have left?*
+
+Personal finance apps don't fit well. They assume one person and one set of accounts. A family needs **one shared book with many writers**, where each entry shows who recorded it and which wallet the money came from.
+
+## Who it is for
+
+| User | What they need |
+|---|---|
+| Couples and families | Every wallet, budget, bill, loan and savings goal on one screen |
+| The head of the family | Members and permissions, a budget period that follows payday, a full change history |
+| People who hate bookkeeping | Recording a payment without filling in a form |
+
+## Constraints that shaped the design
+
+- **Free to run.** It had to stay on the free plans of Firebase and Supabase.
+- **Works on any device.** A phone, an iPad and a laptop, installable and usable on a weak signal.
+- **Correct money.** Transfers always come in pairs, a bill due on the 31st stays on the 31st, dates follow Jakarta time and nothing is recorded twice.
+- **Private.** One family's data can only be read by that family.
+
+## Architecture
+
+![Celengan on a phone](/assets/projects/celengan-mobile.webp)
+
+| Layer | Choice | Why |
+|---|---|---|
+| App | HTML, CSS and JavaScript in **one `index.html`**, no framework, no build step | Easy to host anywhere and quick to load |
+| Login | **Firebase Authentication** (email and Google) | Free, and Google sign-in works inside an installed iOS app through the site's own domain |
+| Data | **Supabase Postgres** with Row Level Security and Realtime | Firebase tokens are accepted as third-party auth, so one login protects every row |
+| Business rules | Postgres triggers and RPC functions | Rules live next to the data, not only in the screen |
+| Offline | A service worker | The app shell is cached; money data and tokens never are |
+| Hosting and releases | Vercel, plus a GitHub Action that writes release notes on every merged PR | Users see "new version available" with a changelog |
+
+## The hard parts
+
+### Rules that live in the database
+
+The interface can be bypassed; the database cannot. So the important rules are enforced by Postgres itself: policies such as `is_member`, `is_writer` and `is_head` on every table, a trigger that stops data from two families mixing, and RPCs for sensitive operations like moving money between goals or resetting a family's data. Version 10 of the schema added **family rules**: members record only in their own name, the last head of the family is protected, and personal spending limits are enforced.
+
+### Recording without typing
+
+The biggest reason people stop tracking money is effort. Celengan offers several shortcuts:
+
+- **Quick entry:** type `bensin 50rb` or `kemarin bakso 35000 pakai gopay` and the amount, category, wallet and date fill themselves. It also works by voice.
+- **Paste or share** a bank notification, SMS or transfer receipt.
+- **Import** a bank statement as CSV.
+- **Capture Android notifications** (optional, through MacroDroid) from 23 bank and e-wallet apps. They land in a *To check* inbox and are saved with one tap.
+
+![Celengan budgets](/assets/projects/celengan-anggaran.webp)
+
+### Dates and periods that don't drift
+
+A budget period can start on any day from the 1st to the 31st, for example payday on the 25th. Bills anchored to the 31st fall on the 28th in February and return to the 31st in March. Getting this right needed its own period engine and tests.
+
+## What shipped
+
+- Shared wallets, budgets with history, recurring bills, loans and savings goals.
+- Reports with a 12-month trend, spending by category and by person, and a zakat calculator.
+- Roles for head, member and child, invite codes over WhatsApp and a full change history that can be restored.
+- A demo with a year of sample data at [cashflow.prcuisa.com/?demo](https://cashflow.prcuisa.com/?demo), nothing saved.
+
+## What I learned
+
+1. **Put money rules in the database.** Triggers and row-level security catch mistakes the interface never will.
+2. **Lower the cost of each entry.** Quick entry and notification capture matter more than another chart.
+3. **A single file can go a long way.** No build step kept iteration fast and hosting simple, as long as the code stays organised.
+
+{% button label="Try the Celengan demo" href="https://cashflow.prcuisa.com/?demo" /%}
+
+See every screen in the [Celengan UI tour](/blog/celengan-ui-tour) or the [project page](/projects/celengan).

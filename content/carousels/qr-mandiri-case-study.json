@@ -1,0 +1,100 @@
+{
+  "title": "QR Mandiri — case study",
+  "project": "qr-mandiri",
+  "article": "qr-mandiri-case-study",
+  "lang": "en",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Case study",
+        "heading": "From scattered pages to one tool with 20 generators",
+        "body": "QR Mandiri: Livin' referral QR codes in three steps.",
+        "image": "/assets/carousels/qr-mandiri-landing.webp"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "eyebrow": "The problem",
+        "heading": "Referral codes get mistyped",
+        "body": "Branch teams and referral agents share codes all day. Read out loud or printed as text, a code gets mistyped and the referral is lost."
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Where it started",
+        "heading": "One page per need",
+        "points": [
+          "A referral generator",
+          "A version with branch codes",
+          "A bulk version",
+          "A link generator, and more"
+        ]
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "20",
+        "label": "Generators, one flow",
+        "body": "Product referrals, business and campaign links, and Livin' feature deeplinks."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Consolidated",
+        "heading": "Choose, fill in, share",
+        "caption": "Every generator shares the same three steps and the same result screen.",
+        "image": "/assets/carousels/qr-mandiri-pilih.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Hard part #1",
+        "heading": "Catch mistakes before the QR exists",
+        "caption": "Format checks as you type: MGM prefix, five-digit branch codes, no spaces in shortlinks.",
+        "image": "/assets/carousels/qr-mandiri-isi-data.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Hard part #2",
+        "heading": "Bulk without breaking things",
+        "caption": "Up to 500 CSV rows, validated per row, downloaded as a ZIP of PNGs plus a CSV of links.",
+        "image": "/assets/carousels/qr-mandiri-bulk.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "What I learned",
+        "body": "Consolidate once the patterns are clear. Validate at the source. Bulk is a feature, not a script."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Open QR Mandiri",
+        "body": "An independent tool, not an app by Bank Mandiri.",
+        "link": "qrmandiri.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Case study: how QR Mandiri grew from a handful of single-purpose pages into one tool with 20 generators 🔁\n\nThree steps, format checks as you type, and bulk generation from CSV, all in one static HTML file.\n\nSwipe for the story 👉 (independent tool, not an app by Bank Mandiri)",
+  "hashtags": [
+    "casestudy",
+    "buildinpublic",
+    "qrcode",
+    "webdev",
+    "productdesign",
+    "prcuisa"
+  ],
+  "linkedin": "Version one of a tool doesn't have to be one tool.\n\nQR Mandiri started as a handful of single-purpose HTML pages: a referral QR generator, a version with branch codes, a bulk version, a link generator. Each solved one need for people running Livin' referral campaigns, such as branch teams and referral agents, whose codes kept getting mistyped when read out loud or printed as text.\n\nThe pages worked, but users had to know which one to open. Once the patterns were clear, I consolidated them:\n\n→ One home page and one flow: choose a generator, fill in the data, share.\n→ 20 generators: product referrals, business and campaign links (including custom shortlinks), and Livin' feature deeplinks.\n→ Format checks as you type, so a wrong code never becomes a printed QR: MGM prefix, five-digit branch codes, no spaces in shortlinks.\n→ Bulk generation from a CSV of up to 500 rows, validated per row with the same rules, handling spreadsheet quirks like branch codes that lost their leading zeros in Excel. Results download as a ZIP of PNGs plus a CSV of links.\n→ Still a static site: one HTML file, qrcodejs and JSZip, with optional sync of generated links to a Google Sheet so a team can track what was made.\n\nWhat I learned:\n1. Separate pages are a fine way to explore; one tool is the way to scale.\n2. Validate at the source. The cheapest place to fix a wrong code is before it's printed.\n3. Bulk is a feature, not a script: templates, per-row checks and clear results.\n\nQR Mandiri is an independent tool by PRCUISA Labs, not an app by Bank Mandiri: https://qrmandiri.prcuisa.com\n\nFull case study: https://prcuisa.com/blog/qr-mandiri-case-study\n\n#CaseStudy #ProductDesign #WebDevelopment #BuildInPublic"
+}

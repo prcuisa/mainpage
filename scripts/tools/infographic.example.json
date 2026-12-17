@@ -1,0 +1,108 @@
+{
+  "info-wifi-lemot": {
+    "kicker": "WiFi lemot",
+    "title": "Coba urut dari yang paling gampang",
+    "type": "steps",
+    "cols": 2,
+    "items": [
+      {
+        "h": "Restart router",
+        "b": "Cabut listrik 30 detik, colok lagi. Banyak masalah selesai di sini."
+      },
+      {
+        "h": "Tes kecepatan",
+        "b": "Pakai speedtest dekat router. Bandingkan dengan paket langganan."
+      },
+      {
+        "h": "Pindahkan router",
+        "b": "Tengah rumah, agak tinggi, jauh dari tembok tebal, cermin dan microwave."
+      },
+      {
+        "h": "Pilih 5 GHz kalau dekat",
+        "b": "Lebih cepat dan tidak padat. 2,4 GHz untuk jarak jauh dan tembus tembok."
+      },
+      {
+        "h": "Usir yang numpang",
+        "b": "Ganti password WiFi dan cek daftar perangkat di aplikasi router."
+      },
+      {
+        "h": "Hubungi ISP",
+        "b": "Kalau dekat router tetap jauh di bawah paket, masalahnya di jaringan provider."
+      }
+    ],
+    "foot": "Rumah besar atau bertingkat: pertimbangkan mesh atau access point"
+  },
+  "info-cek-hp-bekas-imei": {
+    "kicker": "Sebelum transfer",
+    "title": "Checklist beli HP bekas",
+    "type": "checks",
+    "cols": 2,
+    "items": [
+      {
+        "h": "IMEI cocok di 3 tempat",
+        "b": "Ketik *#06#, lalu samakan dengan dus dan menu Tentang ponsel."
+      },
+      {
+        "h": "IMEI terdaftar",
+        "b": "Cek di imei.kemenperin.go.id. Tidak terdaftar = bisa tanpa sinyal kartu SIM."
+      },
+      {
+        "h": "Akun Google dan iCloud sudah keluar",
+        "b": "Minta penjual reset pabrik di depanmu. Jangan terima HP yang masih terkunci akun."
+      },
+      {
+        "h": "Kesehatan baterai",
+        "b": "iPhone: Pengaturan > Baterai. Di bawah 80% berarti siap-siap ganti."
+      },
+      {
+        "h": "Tes semua fungsi",
+        "b": "Layar, kamera depan belakang, speaker, mic, sinyal, WiFi, sidik jari, cas."
+      },
+      {
+        "h": "Harga terlalu murah",
+        "b": "Waspada HP curian, blacklist atau penipuan transfer dulu.",
+        "tone": "bad"
+      }
+    ],
+    "foot": "Bertemu langsung di tempat ramai dan bayar setelah dicek"
+  },
+  "info-cek-pinjol-legal-ojk": {
+    "kicker": "Pinjol legal vs ilegal",
+    "title": "Bedanya kelihatan dari sini",
+    "type": "table",
+    "head": [
+      "",
+      "Legal (terdaftar OJK)",
+      "Ilegal"
+    ],
+    "firstCol": 0.24,
+    "items": [
+      [
+        "Izin",
+        "Tercantum di daftar resmi ojk.go.id",
+        "Tidak ada, atau nama mirip yang legal"
+      ],
+      [
+        "Akses HP",
+        "Hanya kamera, mikrofon dan lokasi",
+        "Minta akses kontak dan galeri"
+      ],
+      [
+        "Penawaran",
+        "Tidak menawarkan lewat SMS atau WA pribadi",
+        "SMS dan WA tiba-tiba, 'langsung cair'"
+      ],
+      [
+        "Bunga dan biaya",
+        "Ada batas maksimal dari OJK, tertulis jelas",
+        "Tidak jelas, potongan besar di depan"
+      ],
+      [
+        "Penagihan",
+        "Diatur, tidak boleh mengancam",
+        "Teror ke kontak, sebar data"
+      ]
+    ],
+    "foot": "Cek cepat: Kontak OJK 157 atau WhatsApp 081-157-157-157"
+  }
+}

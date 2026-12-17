@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "title": "Discover",
+      "body": "Understand the problem and identify opportunities.",
+      "detail": "Who has the problem, what they do today, and what would count as solved."
+    },
+    {
+      "title": "Design",
+      "body": "Translate ideas into practical solutions.",
+      "detail": "The smallest system that works: interfaces, data, and the parts that can fail."
+    },
+    {
+      "title": "Engineer",
+      "body": "Build, integrate, and test the system.",
+      "detail": "Shipped in working increments and tested on the devices people actually use."
+    },
+    {
+      "title": "Evolve",
+      "body": "Improve, maintain, and explore new possibilities.",
+      "detail": "Watch how it behaves, keep it running, and let the next idea start from here."
+    }
+  ]
+}

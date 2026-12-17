@@ -1,0 +1,77 @@
+---
+title: 'Case study: building QR Mandiri, from scattered generator pages to one tool with 20 generators'
+excerpt: >-
+  How QR Mandiri was built: consolidating many single-purpose Livin' QR pages
+  into one three-step tool, adding business links, feature deeplinks and bulk
+  CSV generation, all in a single static HTML file.
+draft: false
+publishedAt: '2026-12-09'
+featured: false
+cover: /assets/blog/ill-qr-mandiri-case-study.webp
+coverAlt: A referral link turned into a printed QR card and scanned by a friend's phone, in three steps
+tags:
+  - QR Mandiri
+  - Case study
+  - Build log
+seoTitle: 'QR Mandiri Case Study: One Tool for Livin’ Referral QR Codes'
+seoDescription: >-
+  How QR Mandiri grew from separate generator pages into one static tool with
+  20 Livin' QR generators, format checks and bulk CSV generation.
+---
+**QR Mandiri** at qrmandiri.prcuisa.com turns Livin' by Mandiri referral codes and campaign links into QR codes in three steps: choose a generator, fill in the data, share. It began as a handful of separate pages. This is how it became one tool.
+
+![QR Mandiri home page with the generator count, three steps and a sample Livin' QR card](/assets/projects/qr-mandiri-landing.webp)
+
+{% callout tone="note" title="Independent tool" %}
+QR Mandiri is an independent tool by PRCUISA Labs that builds links and QR codes in the formats Livin' uses. It is not an app by Bank Mandiri.
+{% /callout %}
+
+## The problem
+
+People who run Livin' referral campaigns, such as branch teams and referral agents, hand out codes all day. A code read out loud or printed as text gets mistyped and the referral is lost. A QR solves that, but each product (account opening, foreign-currency savings, planned savings, investment and more) needs its own link format, and some campaigns need dozens of codes at once.
+
+## Where it started
+
+The first versions were single-purpose HTML pages, one per need: a referral generator, a version with branch codes, a bulk version, a link generator. The repository still shows that history: `MGMGen.html`, `MGMGENV2.html`, `MGMBULK.html`, `QRGMM` one to four, `qrcabang.html` and more. Each worked, but users had to know which page to open.
+
+## Consolidating into one tool
+
+The rebuild put everything behind one home page and one flow:
+
+| Group | Generators |
+|---|---|
+| Product referrals | MGM, Valas, MTR, investment, credit card, deposits, current accounts, KASBN, Next-G, gold savings |
+| Business and campaign | Referral Shortlink with a custom bmri.id link, Referral Direct |
+| Livin' feature deeplinks | KKB, KPR, Livin' Food, Sukha, Merchant Sukha and Livin' Loyalty pages |
+
+Twenty generators share the same three steps, the same result screen with the Livin' logo in the middle, and the same share and download buttons.
+
+![QR Mandiri generator picker](/assets/projects/qr-mandiri-pilih.webp)
+
+## Architecture
+
+It is still a static site: one `index.html` with its styles and scripts, the open-source `qrcodejs` library to draw codes and JSZip to bundle bulk results, deployed on Vercel. Generated links can be synced to a Google Sheet through Apps Script, so a team can keep track of what was made.
+
+## The hard parts
+
+### Catching mistakes before the QR exists
+
+Every generator has its own rules: an MGM code must start with "MGM" and stay under 40 characters, a branch code is five digits, shortlinks cannot contain spaces. The form checks the format as you type, so a wrong code never becomes a printed QR.
+
+![QR Mandiri form](/assets/projects/qr-mandiri-isi-data.webp)
+
+### Bulk without breaking things
+
+Bulk generation accepts a CSV of up to 500 rows that follows each generator's template. Rows are validated with the same rules as the single form, and spreadsheet quirks are handled, such as branch codes that lost their leading zeros in Excel. Results download as a ZIP of PNGs with a CSV of links, or one by one.
+
+![QR Mandiri bulk CSV](/assets/projects/qr-mandiri-bulk.webp)
+
+## What I learned
+
+1. **Consolidate once the patterns are clear.** Separate pages were the right way to explore; one tool was the right way to scale.
+2. **Validate at the source.** The cheapest place to fix a wrong code is before it is printed.
+3. **Bulk is a feature, not a script.** Templates, per-row checks and clear results turn a one-off job into something anyone can repeat.
+
+{% button label="Open QR Mandiri" href="https://qrmandiri.prcuisa.com" /%}
+
+See every screen in the [QR Mandiri UI tour](/blog/qr-mandiri-ui-tour) or the [project page](/projects/qr-mandiri).

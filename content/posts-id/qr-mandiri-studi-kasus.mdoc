@@ -1,0 +1,69 @@
+---
+title: 'Studi kasus: membangun QR Mandiri, dari halaman generator terpisah jadi satu alat dengan 20 generator'
+article: qr-mandiri-case-study
+excerpt: >-
+  Cerita di balik QR Mandiri: menyatukan banyak halaman QR Livin' yang
+  masing-masing satu fungsi jadi satu alat tiga langkah, menambah link bisnis,
+  deeplink fitur dan generate massal dari CSV, semua dalam satu file HTML statis.
+seoTitle: 'Studi Kasus QR Mandiri: Satu Alat untuk QR Referral Livin’'
+seoDescription: >-
+  Cara QR Mandiri berkembang dari halaman generator terpisah jadi satu alat
+  statis dengan 20 generator QR Livin', cek format dan generate massal CSV.
+---
+**QR Mandiri** di qrmandiri.prcuisa.com mengubah kode referral dan link kampanye Livin' by Mandiri jadi QR code dalam tiga langkah: pilih generator, isi data, bagikan. Awalnya berupa beberapa halaman terpisah. Begini ceritanya jadi satu alat.
+
+![Beranda QR Mandiri dengan jumlah QR yang dibuat, tiga langkah dan contoh kartu QR Livin'](/assets/projects/qr-mandiri-landing.webp)
+
+{% callout tone="note" title="Alat independen" %}
+QR Mandiri adalah alat independen dari PRCUISA Labs yang membuat link dan QR code dalam format yang dipakai Livin'. Bukan aplikasi dari Bank Mandiri.
+{% /callout %}
+
+## Masalahnya
+
+Orang yang menjalankan kampanye referral Livin', seperti tim cabang dan agen referral, membagikan kode setiap hari. Kode yang dibacakan atau dicetak sebagai teks sering salah ketik dan referralnya hilang. QR menyelesaikan itu, tapi tiap produk (buka rekening, tabungan valas, tabungan rencana, investasi dan lainnya) butuh format link sendiri, dan sebagian kampanye butuh puluhan kode sekaligus.
+
+## Titik awalnya
+
+Versi awalnya halaman HTML satu fungsi, satu per kebutuhan: generator referral, versi dengan kode cabang, versi massal, generator link. Repositorinya masih menyimpan sejarah itu: `MGMGen.html`, `MGMGENV2.html`, `MGMBULK.html`, `QRGMM` satu sampai empat, `qrcabang.html` dan lainnya. Semuanya jalan, tapi pengguna harus tahu halaman mana yang dibuka.
+
+## Menyatukan jadi satu alat
+
+Pembangunan ulangnya menaruh semuanya di balik satu beranda dan satu alur:
+
+| Kelompok | Generator |
+|---|---|
+| Referral produk | MGM, Valas, MTR, investasi, kartu kredit, deposito, giro, KASBN, Next-G, tabungan emas |
+| Bisnis dan kampanye | Referral Shortlink dengan link bmri.id custom, Referral Direct |
+| Deeplink fitur Livin' | Halaman KKB, KPR, Livin' Food, Sukha, Merchant Sukha dan Livin' Loyalty |
+
+Dua puluh generator memakai tiga langkah yang sama, layar hasil yang sama dengan logo Livin' di tengah, dan tombol bagikan serta unduh yang sama.
+
+![Pilihan generator QR Mandiri](/assets/projects/qr-mandiri-pilih.webp)
+
+## Arsitektur
+
+Tetap situs statis: satu `index.html` dengan style dan script-nya, library open-source `qrcodejs` untuk menggambar kode dan JSZip untuk membungkus hasil massal, di-deploy di Vercel. Link yang dibuat bisa disinkron ke Google Sheet lewat Apps Script, jadi tim bisa mencatat apa saja yang sudah dibuat.
+
+## Bagian tersulit
+
+### Menangkap salah sebelum QR-nya jadi
+
+Tiap generator punya aturan sendiri: kode MGM harus diawali "MGM" dan di bawah 40 karakter, kode cabang lima digit, shortlink tidak boleh ada spasi. Formulirnya mengecek format sambil kamu mengetik, jadi kode yang salah tidak pernah jadi QR yang tercetak.
+
+![Formulir QR Mandiri](/assets/projects/qr-mandiri-isi-data.webp)
+
+### Massal tanpa merusak
+
+Generate massal menerima CSV sampai 500 baris yang mengikuti template tiap generator. Tiap baris divalidasi dengan aturan yang sama seperti formulir tunggal, dan keanehan spreadsheet ditangani, seperti kode cabang yang kehilangan nol di depan karena Excel. Hasilnya diunduh sebagai ZIP berisi PNG plus CSV link, atau satu per satu.
+
+![CSV massal QR Mandiri](/assets/projects/qr-mandiri-bulk.webp)
+
+## Pelajaran
+
+1. **Satukan setelah polanya jelas.** Halaman terpisah adalah cara yang tepat untuk eksplorasi; satu alat adalah cara yang tepat untuk berkembang.
+2. **Validasi di sumbernya.** Tempat paling murah memperbaiki kode yang salah adalah sebelum dicetak.
+3. **Massal itu fitur, bukan script.** Template, cek per baris dan hasil yang jelas mengubah pekerjaan sekali jalan jadi sesuatu yang bisa diulang siapa saja.
+
+{% button label="Buka QR Mandiri" href="https://qrmandiri.prcuisa.com" /%}
+
+Lihat semua tampilannya di [tur tampilan QR Mandiri](/blog/qr-mandiri-ui-tour) atau [halaman proyek](/projects/qr-mandiri).

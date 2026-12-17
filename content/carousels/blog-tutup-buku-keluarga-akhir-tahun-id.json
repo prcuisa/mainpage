@@ -1,0 +1,70 @@
+{
+  "title": "Saldo catatan beda dengan rekening? Tutup buku pelan-pelan",
+  "project": "",
+  "article": "tutup-buku-keluarga-akhir-tahun",
+  "lang": "id",
+  "accent": "teal",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Keuangan keluarga",
+        "heading": "Selisih saldo muncul dari mana?",
+        "body": "Cocokkan buku kas keluarga dengan saldo tunai, bank, dan e-wallet. Bedakan transfer, transaksi tertunda, serta saldo awal untuk tahun depan.",
+        "art": "/assets/blog/ill-tutup-buku-keluarga-akhir-tahun.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Samakan tanggal saldo",
+        "caption": "Bandingkan rekening, tunai dan e-wallet di titik waktu yang sama.",
+        "art": "/assets/blog/content/ill-tutup-buku-keluarga-akhir-tahun-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Tutup buku keluarga",
+        "caption": "",
+        "art": "/assets/carousels/info-tutup-buku-keluarga-akhir-tahun-a.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Cek kedua sisi transfer",
+        "body": "Uang keluar dari satu dompet dan masuk ke dompet tujuan. Periksa biaya jika ada."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Cari sumber selisih saldo",
+        "caption": "",
+        "art": "/assets/carousels/info-tutup-buku-keluarga-akhir-tahun-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Siapkan saldo tahun depan",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Saldo aplikasi dan rekening beda? Mulai dari tanggal yang sama, lalu cocokkan transfer dan transaksi tertunda. Simpan checklist tutup buku dan buka contoh pencatatannya lewat bio.",
+  "hashtags": [
+    "prcuisa",
+    "bukukas",
+    "keuangankeluarga",
+    "celengan"
+  ],
+  "linkedin": "",
+  "videoIdea": "Tampilkan rekening dan catatan contoh dengan selisih. Ikuti transfer sampai dompet tujuan, lalu beri warna berbeda pada transaksi yang masih tertunda."
+}

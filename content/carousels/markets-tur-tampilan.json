@@ -1,0 +1,118 @@
+{
+  "title": "Markets — tur tampilan",
+  "project": "markets",
+  "article": "markets-ui-tour",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tur tampilan",
+        "heading": "Isi Markets: kripto, saham AS + Academy",
+        "body": "Baca pasar, lalu belajar membacanya sendiri.",
+        "image": "/assets/carousels/markets-chart.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "01 · Overview",
+        "heading": "Pasar kripto secara keseluruhan",
+        "caption": "Market breadth, benchmark, top gainers & losers. Binance, Bybit atau OKX.",
+        "image": "/assets/carousels/markets-overview.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "02 · Scanner",
+        "heading": "Semua pair spot USDT di satu tabel",
+        "caption": "Cari pair, filter volume minimum, urutkan kolom mana saja.",
+        "image": "/assets/carousels/markets-scanner.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "03 · US Stocks",
+        "heading": "Saham AS tokenisasi juga ada",
+        "caption": "±470 saham & ETF dari Ondo, lengkap dengan grafik dan sinyal.",
+        "image": "/assets/carousels/markets-stocks.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "04 · Grafik",
+        "heading": "Auto Fibonacci langsung di chart",
+        "caption": "Level retracement & extension dari swing terakhir, plus EMA dan RSI.",
+        "image": "/assets/carousels/markets-chart.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "05 · Indikator",
+        "heading": "32 indikator, semuanya gratis",
+        "caption": "Trend, momentum, volatilitas, volume. Pasang sampai 20 sekaligus.",
+        "image": "/assets/carousels/markets-indicators.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "06 · Sinyal",
+        "heading": "Sinyal yang menunjukkan alasannya",
+        "caption": "Setiap pengecekan lolos/gagal, alasan, dan waktu data. WAIT kalau belum ada setup.",
+        "image": "/assets/carousels/markets-signal.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "07 · Academy",
+        "heading": "Belajar baca chart, gratis",
+        "caption": "16 pelajaran dalam 4 jalur, XP dan rank. Tanpa akun.",
+        "image": "/assets/carousels/markets-academy.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "08 · Simulator",
+        "heading": "Pasang SL & TP, lalu putar ulang",
+        "caption": "Chart historis asli, hasil dicatat dalam R.",
+        "image": "/assets/carousels/markets-simulator.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "warning",
+        "heading": "Skor ≠ peluang profit",
+        "body": "Skor menunjukkan berapa aturan yang sepakat. Hanya analisis & belajar; live trading dimatikan."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Baca pasar dengan kepala dingin",
+        "body": "Bukan saran investasi. DYOR.",
+        "link": "markets.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Tur tampilan Markets 📊\n\nOverview market breadth, scanner semua pair, ±470 saham AS tokenisasi dari Ondo, grafik dengan 32 indikator gratis (termasuk Auto Fibonacci), sinyal berbasis aturan yang menunjukkan alasannya, dan Academy untuk belajar baca chart: 16 pelajaran, latihan chart dan simulator trade.\n\nData publik Binance, Bybit, OKX & CoinGecko. Mode paper, tanpa live trading. Bukan saran investasi. DYOR.",
+  "hashtags": [
+    "kripto",
+    "crypto",
+    "bitcoin",
+    "analisisteknikal",
+    "belajartrading",
+    "fibonacci",
+    "dyor",
+    "sahamas",
+    "prcuisa"
+  ]
+}

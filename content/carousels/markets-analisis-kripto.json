@@ -1,0 +1,110 @@
+{
+  "title": "Markets — analisis pasar kripto",
+  "project": "markets",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Analisis pasar",
+        "heading": "Baca pasar kripto tanpa hype",
+        "body": "Markets: grafik, 32 indikator, sinyal berbasis aturan, dan Academy.",
+        "image": "/assets/carousels/markets-chart.webp"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "eyebrow": "Masalahnya",
+        "heading": "Terlalu banyak “sinyal pasti cuan”",
+        "body": "Grup dan konten yang menjanjikan profit bikin keputusan jadi emosional. Yang dibutuhkan: data dan aturan yang jelas."
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Fitur",
+        "heading": "Yang kamu dapat",
+        "points": [
+          "Data publik Binance, Bybit & OKX",
+          "±470 saham AS tokenisasi (Ondo)",
+          "32 indikator gratis, termasuk Auto Fibonacci",
+          "Sinyal dengan entry, stop, target & alasannya",
+          "Academy: 16 pelajaran + simulator trade"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Tampilan",
+        "heading": "Satu layar untuk membaca pasar",
+        "caption": "Overview: market breadth, benchmark, top gainers & losers.",
+        "image": "/assets/carousels/markets-overview.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Tampilan",
+        "heading": "Auto Fibonacci + sinyal yang menjelaskan alasannya",
+        "caption": "Level, skor kesesuaian aturan dan setiap pengecekan yang dipakai.",
+        "image": "/assets/carousels/markets-chart.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Tampilan",
+        "heading": "Semua pair di satu scanner",
+        "caption": "Cari pair, filter volume minimum, urutkan kolom.",
+        "image": "/assets/carousels/markets-scanner.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Tampilan",
+        "heading": "Saham AS tokenisasi juga ada",
+        "caption": "Grafik 1 hari–1 tahun dan sinyal 4 jam untuk tiap saham.",
+        "image": "/assets/carousels/markets-stock.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Academy",
+        "heading": "Belajar baca chart sendiri",
+        "caption": "16 pelajaran interaktif, latihan chart, dan simulator trade. Gratis.",
+        "image": "/assets/carousels/markets-academy.webp"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "eyebrow": "Jujur soal angka",
+        "heading": "Skor ≠ peluang profit",
+        "body": "Skor menunjukkan seberapa banyak aturan yang sepakat, bukan peluang untung. Markets hanya untuk analisis: live trading dimatikan."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Lihat pasarnya dengan kepala dingin",
+        "body": "Untuk analisis, bukan saran investasi.",
+        "link": ""
+      }
+    }
+  ],
+  "caption": "Baca pasar kripto tanpa hype 📊\n\nMarkets menampilkan grafik, 32 indikator gratis dan sinyal berbasis aturan dari data publik Binance, Bybit dan OKX, plus saham AS tokenisasi dari Ondo. Skor dijelaskan sebagai kesesuaian aturan, bukan peluang profit. Ada juga Academy untuk belajar baca chart. Mode paper: tanpa live trading.\n\nBukan saran investasi. DYOR.",
+  "hashtags": [
+    "kripto",
+    "crypto",
+    "analisisteknikal",
+    "bitcoin",
+    "trading",
+    "dyor",
+    "prcuisa"
+  ]
+}

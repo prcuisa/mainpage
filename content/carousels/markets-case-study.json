@@ -1,0 +1,118 @@
+{
+  "title": "Markets — case study",
+  "project": "markets",
+  "article": "markets-case-study",
+  "lang": "en",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Case study",
+        "heading": "Rebuilding a crypto dashboard into a typed trading terminal",
+        "body": "Markets: from minified vanilla JS to Next.js and strict TypeScript.",
+        "image": "/assets/carousels/markets-chart.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Where it started",
+        "heading": "An audit found real bugs",
+        "points": [
+          "No sources, no types, no tests",
+          "Prices below 1 showed as 0",
+          "Relative volume voted BUY and SELL",
+          "Signal engine copied into a Telegram bot"
+        ]
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Principles",
+        "heading": "How it was rebuilt",
+        "points": [
+          "Pure domain code: same input, same signal",
+          "Exchange adapters validated with zod",
+          "Secrets only in server modules",
+          "Paper and live separated by design"
+        ]
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "The signal pipeline",
+        "heading": "Every signal, same path",
+        "steps": [
+          "Validate data, drop unclosed candles",
+          "Reject gaps, bad OHLC and stale data",
+          "Compute indicators",
+          "Gate on volatility, liquidity and net R/R"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Honest signals",
+        "heading": "Rule agreement, not a probability",
+        "caption": "Entry, stop, target, reasoning and invalidation. The interface says what the score means.",
+        "image": "/assets/carousels/markets-signal.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "note",
+        "heading": "AI that can only say \"wait\"",
+        "body": "The optional Claude analyst sees a computed signal and may agree or downgrade it to WAIT. It never touches execution."
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "32",
+        "label": "Free indicators, pinned by tests",
+        "body": "From VWAP to Ichimoku and auto-Fibonacci, checked against textbook definitions."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Beyond signals",
+        "heading": "US stocks and a free Academy",
+        "caption": "About 470 tokenized US stocks, 16 lessons, chart practice and a trade simulator.",
+        "image": "/assets/carousels/markets-academy.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "What I learned",
+        "body": "Port, then fix, then extend. Determinism makes trust possible. Constrain the AI."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Open Markets",
+        "body": "Analysis and learning only, paper mode.",
+        "link": "markets.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Case study: rebuilding Markets from a static crypto dashboard into a typed trading terminal 📈\n\nNext.js 16, strict TypeScript, tested indicators, a deterministic signal engine and an AI analyst that can only say \"wait\".\n\nSwipe for the story 👉 (analysis and learning only, not financial advice)",
+  "hashtags": [
+    "casestudy",
+    "buildinpublic",
+    "typescript",
+    "nextjs",
+    "crypto",
+    "webdev",
+    "prcuisa"
+  ],
+  "linkedin": "I audited my own crypto dashboard and found it was quietly wrong.\n\nThe first version of Markets was minified vanilla JavaScript calling exchange APIs from the browser. It worked, until I looked closely: prices below 1 were cut to six decimals so micro-caps showed 0, relative volume counted as a vote for both BUY and SELL, and the signal engine was copied between the dashboard and a Telegram bot.\n\nSo I rebuilt it as a typed terminal:\n\n→ Next.js 16, React 19, TypeScript strict, Tailwind 4, Lightweight Charts 5.\n→ Pure domain code for indicators, strategy and risk. No network calls, no hidden clock. Same input, same signal, every time.\n→ Binance, Bybit and OKX behind one provider interface, every payload validated with zod.\n→ A signal pipeline that rejects gaps, bad candles and stale data, then gates on volatility, liquidity, spread and net reward-to-risk after costs.\n→ The score is rule agreement, not a probability of profit, and the UI says so.\n→ An optional Claude analyst that can only agree with a signal or downgrade it to WAIT. It never touches execution.\n→ Paper mode only, separated from live down to a database constraint.\n\nAround it: 32 free indicators checked against textbook definitions, about 470 tokenized US stocks, and a free Academy with 16 lessons in Bahasa Indonesia, chart practice and a trade simulator.\n\nWhat I learned:\n1. Port, then fix, then extend. Typing the old code made the bugs visible.\n2. Determinism is what makes a signal trustworthy and testable.\n3. Constrain the AI to the role where it can't do harm.\n\nAnalysis and learning only, not financial advice: https://markets.prcuisa.com\n\nFull case study: https://prcuisa.com/blog/markets-case-study\n\n#CaseStudy #TypeScript #NextJS #SoftwareEngineering #BuildInPublic"
+}

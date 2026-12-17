@@ -1,0 +1,105 @@
+{
+  "title": "QRcraft — case study",
+  "project": "qrcraft",
+  "article": "qrcraft-case-study",
+  "lang": "en",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Case study",
+        "heading": "A QR designer with no server at all",
+        "body": "QRcraft: three files, one library, 100% in the browser.",
+        "image": "/assets/carousels/qrcraft-hero.webp"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "eyebrow": "The problem",
+        "heading": "Free QR generators aren't really free",
+        "body": "Sign-up walls, watermarks, and short links that stop working when the subscription ends."
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Goals",
+        "heading": "What it had to be",
+        "points": [
+          "Free forever, no account, no watermark",
+          "Private: nothing leaves the device",
+          "Print ready up to 1024 px",
+          "Zero maintenance static site"
+        ]
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "3 files",
+        "label": "The whole app",
+        "body": "index.html, styles.css and app.js, plus qr-code-styling from a CDN. No build step."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "10 content types",
+        "heading": "Links, WhatsApp, Wi-Fi and more",
+        "caption": "Each type builds the right payload: WIFI strings, vCards, geo links, events, wa.me links.",
+        "image": "/assets/carousels/qrcraft-whatsapp.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Hard part",
+        "heading": "Styled codes that still scan",
+        "caption": "Safe defaults: strong contrast, error correction up to H with a logo, and a quiet zone.",
+        "image": "/assets/carousels/qrcraft-wifi-electric.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Redesign",
+        "heading": "New look, same core",
+        "points": [
+          "Rebuilt around the PRCUISA brand",
+          "8 presets for a one-tap start",
+          "Light and dark themes",
+          "Still the same three files"
+        ]
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "What I learned",
+        "body": "The smallest stack is often enough. Privacy is easiest when there is nothing to collect. Good defaults beat more options."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Make a QR code",
+        "body": "Free, no sign-up, no tracking.",
+        "link": "qr.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Case study: how I built QRcraft, a QR code designer with no server at all 🔳\n\nThree files, one library, ten content types, gradients and logos. Nothing you type leaves your device.\n\nSwipe for the build story 👉",
+  "hashtags": [
+    "casestudy",
+    "buildinpublic",
+    "qrcode",
+    "javascript",
+    "webdev",
+    "privacy",
+    "prcuisa"
+  ],
+  "linkedin": "Sometimes the best architecture decision is what you leave out.\n\nMaking a QR code sounds trivial, yet many \"free\" generators hide the download behind a sign-up, add a watermark, or route your link through their own short URL so the printed code stops working when the subscription ends. For a café owner printing a Wi-Fi code, that's the opposite of what they need.\n\nSo I built QRcraft with a few hard rules: free forever, no account, no tracking, and nothing you type or upload ever leaves the device.\n\nThe result is three files: index.html, styles.css and app.js, plus the open-source qr-code-styling library. No backend, no build step, a static site on Vercel.\n\n→ 10 content types, each building the right payload: Wi-Fi strings, vCards, geo links, calendar events, WhatsApp links.\n→ Six pixel shapes, corner styles, gradients and a logo drawn locally.\n→ Export to PNG, SVG, JPEG or WebP up to 1024 px, or copy to the clipboard.\n→ Safe defaults so styled codes still scan: strong contrast, error correction up to H when there's a logo, a proper quiet zone.\n→ 8 presets for a one-tap start, every part editable afterwards.\n\nThis month I redesigned the interface around the PRCUISA brand, and the core stayed the same three files.\n\nWhat I learned:\n1. The smallest stack is often enough.\n2. Privacy is easiest when there's nothing to collect.\n3. Good defaults beat more options.\n\nTry it: https://qr.prcuisa.com\n\nFull case study: https://prcuisa.com/blog/qrcraft-case-study\n\n#CaseStudy #WebDevelopment #JavaScript #Privacy #BuildInPublic"
+}
