@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Params) {
     <>
       <Nav />
       <main id="main">
-        <section className="section-dark relative isolate overflow-hidden bg-ink pb-16 pt-[calc(var(--nav-h)+3.5rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]">
+        <section className="glass-sky section-dark relative isolate overflow-hidden bg-ink pb-16 pt-[calc(var(--nav-h)+3.5rem)] sm:pb-24 sm:pt-[calc(var(--nav-h)+5rem)]">
           <div className="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden />
           <div className="frame">
             <nav aria-label="Breadcrumb" className="mb-10 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-paper/50">
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: Params) {
             </div>
 
             <Reveal variant="up" className="mt-14 sm:mt-20">
-              <div className="reveal-mask relative aspect-[16/10] overflow-hidden rounded-lg border hairline bg-ink-surface">
+              <div className="glass-panel reveal-mask relative aspect-[16/10] overflow-hidden rounded-3xl border hairline bg-ink-surface">
                 <div className="h-full w-full">
                   {p.image ? (
                     <Image
@@ -187,7 +187,7 @@ export default async function ProjectPage({ params }: Params) {
               </ul>
             </div>
             <Reveal className="lg:col-span-4 lg:col-start-9">
-              <dl className="rounded-lg border hairline bg-card p-6 sm:p-8">
+              <dl className="glass-card rounded-lg border hairline bg-card p-6 sm:p-8">
                 {[
                   ["Address", <a key="a" href={p.href} {...external} className="inline-flex items-center gap-1 text-prcuisa underline-offset-4 hover:underline">{p.href.replace("https://", "")}<ArrowUpRight className="h-3.5 w-3.5" aria-hidden /></a>],
                   ["Category", p.category],

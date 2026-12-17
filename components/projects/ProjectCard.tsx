@@ -20,11 +20,11 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const c = accentVar[project.accent];
   return (
     <article
-      className="group relative flex flex-col"
+      className="glass-card group relative flex flex-col"
       style={{ ["--accent" as string]: c }}
       aria-labelledby={`p-${project.slug}`}
     >
-      <div className={cn("reveal-mask relative overflow-hidden rounded-md bg-ink", aspect[project.size])}>
+      <div className={cn("reveal-mask relative overflow-hidden rounded-2xl bg-ink", aspect[project.size])}>
         <div className="h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.035]">
           {project.image ? (
             <Image
@@ -45,7 +45,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </span>
       </div>
 
-      <div className="flex flex-col pt-6">
+      <div className="flex flex-col px-2 pb-3 pt-6 sm:px-4">
         <div className="flex items-center justify-between gap-4 border-b hairline pb-3">
           <span className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-charcoal/60">
             <span className="h-2 w-2 rounded-[2px]" style={{ background: c }} aria-hidden />

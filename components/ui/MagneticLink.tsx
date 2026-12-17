@@ -69,7 +69,7 @@ export function MagneticLink({ href, children, variant = "primary", external, cl
       }}
       whileTap={{ scale: 0.97 }}
       className={cn(
-        "group relative isolate inline-flex min-h-12 items-center gap-3 overflow-hidden rounded-full px-6 text-[0.95rem] font-medium transition-[background-color,border-color,color] duration-300 ease-out",
+        "glass-action group relative isolate inline-flex min-h-12 items-center gap-3 overflow-hidden rounded-full px-6 text-[0.95rem] font-medium transition-[background-color,border-color,color] duration-300 ease-out",
         styles[variant],
         className
       )}

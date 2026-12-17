@@ -3,6 +3,7 @@
 @import "../styles/motion.css";
 @import "../styles/blog.css";
 @import "../styles/carousel.css";
+@import "../styles/glass.css";
 
 @tailwind base;
 @tailwind components;

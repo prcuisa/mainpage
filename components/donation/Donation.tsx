@@ -61,7 +61,7 @@ export function Donation() {
           <span className="annot opacity-70">{sections.donation.label}</span>
         </div>
 
-        <div className="grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-8">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-8">
           <div className="lg:col-span-6">
             <SplitHeading id="support-h" lines={sections.donation.lines} className="h2" />
             <Reveal>

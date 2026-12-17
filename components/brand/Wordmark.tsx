@@ -1,5 +1,4 @@
 "use client";
-import { useReducedMotion } from "@/lib/hooks";
 import { motion, type Variants } from "framer-motion";
 import { WORDMARK_LETTERS, WORDMARK_VIEWBOX } from "./wordmark-paths";
 import { ease } from "@/lib/animations";
@@ -27,14 +26,13 @@ const letter = (i: number, delay: number): Variants => ({
 
 /** PRCUISA custom lettering as inline SVG (one path per letter), in currentColor. */
 export function Wordmark({ className = "", intro = "rise", delay = 0, draw, drawDelay = 0 }: Props) {
-  const reduce = useReducedMotion();
   return (
     <svg viewBox={WORDMARK_VIEWBOX} className={className} aria-hidden fill="currentColor" fillRule="evenodd" overflow="visible">
       {WORDMARK_LETTERS.map((l, i) => (
         <motion.path
           key={l.char}
           d={l.d}
-          variants={reduce || intro === "none" ? undefined : letter(i, delay)}
+          variants={intro === "none" ? undefined : letter(i, delay)}
           {...(draw
             ? {
                 stroke: "currentColor",

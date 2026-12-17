@@ -41,7 +41,7 @@ export default async function BlogPage() {
     <>
       <Nav />
       <main id="main">
-        <section className="section-dark relative isolate overflow-hidden bg-ink pb-14 pt-[calc(var(--nav-h)+3.5rem)] sm:pb-20 sm:pt-[calc(var(--nav-h)+5rem)]">
+        <section className="glass-sky section-dark relative isolate overflow-hidden bg-ink pb-14 pt-[calc(var(--nav-h)+3.5rem)] sm:pb-20 sm:pt-[calc(var(--nav-h)+5rem)]">
           <div className="bg-grid absolute inset-0 -z-10 opacity-60" aria-hidden />
           <div className="absolute -right-40 -top-40 -z-10 h-[32rem] w-[32rem] rounded-full bg-electric/10 blur-3xl" aria-hidden />
           <div className="frame">
