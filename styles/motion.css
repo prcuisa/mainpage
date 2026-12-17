@@ -165,6 +165,11 @@
   .reveal-mask > * { transform: none !important; }
   .cursor-glow::before { display: none; }
   .btn-sheen::after { display: none; }
+  /* Show the header, mark and letters in their final positions even before hydration. */
+  .site-header, .draw-host > span, .draw-host .draw-loop {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   .draw-loop { animation: none !important; stroke-dashoffset: 0; stroke-opacity: var(--draw-stroke-rest, 0); fill-opacity: var(--draw-peak, 1); }
   .splash #splash { display: none !important; }
 }

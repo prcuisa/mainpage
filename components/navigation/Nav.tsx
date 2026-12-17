@@ -9,7 +9,7 @@ import { Lockup } from "@/components/brand/Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { ease, spring } from "@/lib/animations";
 import { useIntroDelay } from "@/lib/intro";
-import { cn, external as ext, pad2 } from "@/lib/utils";
+import { cn, external as ext } from "@/lib/utils";
 import { donation } from "@/config/donation";
 
 export function Nav() {
@@ -50,7 +50,7 @@ export function Nav() {
       initial={reduce ? false : { y: -24, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, delay: 0.2 + intro, ease: ease.out }}
-      className="section-dark fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
+      className="site-header section-dark fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
     >
       <a
         href="#main"
@@ -61,9 +61,9 @@ export function Nav() {
       <nav
         aria-label="Primary"
         className={cn(
-          "mx-auto flex h-14 max-w-frame items-center justify-between rounded-full border pl-3 pr-2 transition-[background-color,border-color,box-shadow] duration-500 ease-out",
+          "glass-panel mx-auto flex h-14 max-w-frame items-center justify-between rounded-full border pl-3 pr-2 transition-[background-color,border-color,box-shadow] duration-500 ease-out",
           solid || open
-            ? "border-paper/10 bg-ink/80 shadow-[0_10px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-md"
+            ? "border-paper/10 glass-solid shadow-[0_10px_40px_-20px_rgb(0_0_0/0.8)] backdrop-blur-md"
             : "border-transparent bg-transparent"
         )}
       >
@@ -106,7 +106,7 @@ export function Nav() {
           <ThemeToggle />
           <a
             href={donation.donateUrl ?? "/#support"}
-            className="hidden min-h-10 items-center rounded-full bg-electric px-4 text-sm font-medium text-ink transition-colors duration-300 hover:bg-lime sm:inline-flex"
+            className="glass-action hidden min-h-10 items-center rounded-full bg-electric px-4 text-sm font-medium text-ink transition-colors duration-300 hover:bg-lime sm:inline-flex"
           >
             Support the lab
           </a>
@@ -134,7 +134,7 @@ export function Nav() {
             animate={{ clipPath: "inset(0 0 0% 0 round 28px)" }}
             exit={{ clipPath: "inset(0 0 100% 0 round 28px)" }}
             transition={{ duration: 0.6, ease: ease.inOut }}
-            className="fixed inset-x-3 bottom-3 top-[4.5rem] overflow-y-auto rounded-[28px] border border-paper/10 bg-ink-surface sm:inset-x-5 lg:hidden"
+            className="glass-panel glass-solid fixed inset-x-3 bottom-3 top-[4.5rem] overflow-y-auto rounded-[28px] border border-paper/10 bg-ink-surface sm:inset-x-5 lg:hidden"
           >
             <ul className="flex flex-col px-6 pt-6">
               {navigation.map((item, i) => (
@@ -154,7 +154,6 @@ export function Nav() {
                       {item.label}
                       {item.external ? <ArrowUpRight className="h-6 w-6 text-electric" aria-hidden /> : null}
                     </span>
-                    <span className="annot">{pad2(i + 1)}</span>
                   </a>
                 </motion.li>
               ))}
