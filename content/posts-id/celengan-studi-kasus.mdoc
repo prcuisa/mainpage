@@ -1,0 +1,87 @@
+---
+title: 'Studi kasus: membangun Celengan, buku kas bersama untuk keluarga'
+article: celengan-case-study
+excerpt: >-
+  Cerita di balik Celengan: masalah satu rumah dengan banyak dompet, pilihan
+  satu file HTML di paket gratis Firebase dan Supabase, aturan uang yang dijaga
+  Postgres, dan mencatat transaksi tanpa mengetik.
+seoTitle: 'Studi Kasus Celengan: Buku Kas Keluarga di Firebase dan Supabase Gratis'
+seoDescription: >-
+  Cara Celengan dibangun: PWA buku kas keluarga dalam satu file HTML, login
+  Firebase, Postgres Supabase dengan row-level security, dan catat otomatis.
+---
+**Celengan** adalah buku kas keluarga berbahasa Indonesia: satu buku untuk seisi rumah, semua anggota melihat saldo, anggaran dan tagihan yang sama. Ini cerita cara membangunnya dan alasan di balik bentuknya.
+
+![Tampilan beranda Celengan dengan kotak masuk untuk dicek, total saldo dan grafik pengeluaran harian](/assets/projects/celengan-beranda.webp)
+
+## Masalahnya
+
+Di banyak rumah, uang tersebar di banyak tempat: tunai, dua atau tiga rekening bank, e-wallet, kartu kredit. Tiap orang bayar dari dompet yang berbeda. Di akhir bulan tidak ada yang bisa menjawab pertanyaan sederhana: *sebenarnya uang kita tinggal berapa?*
+
+Aplikasi keuangan pribadi kurang cocok. Semuanya mengasumsikan satu orang dengan satu set akun. Keluarga butuh **satu buku bersama dengan banyak pencatat**, tiap catatan menunjukkan siapa yang mencatat dan dari dompet mana uangnya keluar.
+
+## Untuk siapa
+
+| Pengguna | Yang dibutuhkan |
+|---|---|
+| Pasangan dan keluarga | Semua dompet, anggaran, tagihan, pinjaman dan target tabungan di satu layar |
+| Kepala keluarga | Anggota dan hak akses, periode anggaran yang ikut tanggal gajian, riwayat perubahan lengkap |
+| Yang malas mencatat | Mencatat pembayaran tanpa mengisi formulir |
+
+## Batasan yang membentuk desainnya
+
+- **Gratis dijalankan.** Harus tetap muat di paket gratis Firebase dan Supabase.
+- **Jalan di perangkat apa pun.** HP, iPad dan laptop, bisa di-install dan tetap jalan saat sinyal lemah.
+- **Uangnya benar.** Transfer selalu berpasangan, tagihan tanggal 31 tetap di tanggal 31, tanggal ikut waktu Jakarta dan tidak ada yang tercatat dua kali.
+- **Privat.** Data satu keluarga hanya bisa dibaca keluarga itu.
+
+## Arsitektur
+
+![Celengan di HP](/assets/projects/celengan-mobile.webp)
+
+| Lapisan | Pilihan | Alasan |
+|---|---|---|
+| Aplikasi | HTML, CSS dan JavaScript dalam **satu `index.html`**, tanpa framework, tanpa build | Mudah di-host di mana saja dan cepat dibuka |
+| Login | **Firebase Authentication** (email dan Google) | Gratis, dan login Google tetap jalan di aplikasi iOS yang di-install lewat domain situs sendiri |
+| Data | **Supabase Postgres** dengan Row Level Security dan Realtime | Token Firebase diterima sebagai third-party auth, jadi satu login melindungi setiap baris |
+| Aturan bisnis | Trigger dan fungsi RPC di Postgres | Aturan tinggal di dekat data, bukan hanya di layar |
+| Offline | Service worker | Kerangka aplikasi di-cache; data uang dan token tidak pernah |
+| Hosting dan rilis | Vercel, plus GitHub Action yang menulis catatan rilis tiap PR digabung | Pengguna melihat "versi baru tersedia" lengkap dengan changelog |
+
+## Bagian tersulit
+
+### Aturan yang tinggal di database
+
+Tampilan bisa diakali; database tidak. Jadi aturan penting dijaga oleh Postgres sendiri: policy seperti `is_member`, `is_writer` dan `is_head` di setiap tabel, trigger yang mencegah data dua keluarga tercampur, dan RPC untuk operasi sensitif seperti memindah uang antar target atau mereset data keluarga. Skema versi 10 menambahkan **aturan keluarga**: anggota hanya mencatat atas nama sendiri, kepala keluarga terakhir dilindungi, dan batas belanja pribadi ditegakkan.
+
+### Mencatat tanpa mengetik
+
+Alasan terbesar orang berhenti mencatat keuangan adalah repot. Celengan menyediakan beberapa jalan pintas:
+
+- **Catat cepat:** ketik `bensin 50rb` atau `kemarin bakso 35000 pakai gopay`, lalu nominal, kategori, dompet dan tanggal terisi sendiri. Bisa juga lewat suara.
+- **Tempel atau bagikan** notifikasi bank, SMS atau bukti transfer.
+- **Impor** mutasi rekening dari CSV.
+- **Tangkap notifikasi Android** (opsional, lewat MacroDroid) dari 23 aplikasi bank dan e-wallet. Masuk ke kotak *Perlu dicek* dan disimpan dengan satu ketukan.
+
+![Anggaran di Celengan](/assets/projects/celengan-anggaran.webp)
+
+### Tanggal dan periode yang tidak bergeser
+
+Periode anggaran bisa mulai di tanggal berapa pun dari 1 sampai 31, misalnya tanggal gajian 25. Tagihan yang jatuh tanggal 31 pindah ke tanggal 28 di bulan Februari lalu kembali ke 31 di bulan Maret. Supaya benar, perlu mesin periode sendiri lengkap dengan tes.
+
+## Yang sudah jadi
+
+- Dompet bersama, anggaran dengan riwayat, tagihan rutin, pinjaman dan target tabungan.
+- Laporan dengan tren 12 bulan, pengeluaran per kategori dan per orang, plus kalkulator zakat.
+- Peran kepala, anggota dan anak, kode undangan lewat WhatsApp dan riwayat perubahan lengkap yang bisa dipulihkan.
+- Demo dengan data contoh setahun di [cashflow.prcuisa.com/?demo](https://cashflow.prcuisa.com/?demo), tidak ada yang tersimpan.
+
+## Pelajaran
+
+1. **Taruh aturan uang di database.** Trigger dan row-level security menangkap kesalahan yang tidak akan pernah ditangkap tampilan.
+2. **Turunkan usaha tiap catatan.** Catat cepat dan tangkap notifikasi lebih penting daripada tambah grafik.
+3. **Satu file bisa melangkah jauh.** Tanpa build, iterasi tetap cepat dan hosting tetap sederhana, asal kodenya tetap rapi.
+
+{% button label="Coba demo Celengan" href="https://cashflow.prcuisa.com/?demo" /%}
+
+Lihat semua tampilannya di [tur tampilan Celengan](/blog/celengan-ui-tour) atau [halaman proyek](/projects/celengan).

@@ -1,0 +1,74 @@
+{
+  "title": "Siapa saja yang bisa buka link Google Drive kamu?",
+  "project": "",
+  "article": "cek-akses-link-google-drive",
+  "lang": "id",
+  "accent": "violet",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tips & Trik",
+        "heading": "Siapa masih bisa buka filemu?",
+        "body": "Audit tautan Google Drive dengan melihat akses umum, izin folder, dan peran tiap orang. Uji dari akun lain sebelum mengirim dokumen penting.",
+        "art": "/assets/blog/ill-cek-akses-link-google-drive.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "File berada di dalam folder",
+        "caption": "Lihat apakah akses berasal dari folder induk.",
+        "art": "/assets/blog/content/ill-cek-akses-link-google-drive-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Tiga izin umum di Drive",
+        "caption": "",
+        "art": "/assets/carousels/info-cek-akses-link-google-drive-a.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Tips & Trik",
+        "heading": "Uji dari dua akun",
+        "points": [
+          "Akun penerima dapat membuka tautan",
+          "Akun di luar daftar mendapat batas",
+          "Peran sesuai kebutuhan kolaborasi"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Audit sebelum berbagi",
+        "caption": "",
+        "art": "/assets/carousels/info-cek-akses-link-google-drive-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Audit tautan yang sering dikirim",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Proyek selesai, tapi tautan Drive masih tersebar di chat? Cek akses umum, folder induk, dan izin edit sebelum menyimpan dokumen berikutnya. Simpan checklist auditnya, panduan ada di bio.",
+  "hashtags": [
+    "prcuisa",
+    "googledrive",
+    "privasi",
+    "kolaborasi"
+  ],
+  "linkedin": "",
+  "videoIdea": "Tunjukkan dokumen contoh yang bisa dibuka akun uji tak terduga, lanjut ke menu berbagi lalu tes lagi sesudah akses diperbaiki."
+}

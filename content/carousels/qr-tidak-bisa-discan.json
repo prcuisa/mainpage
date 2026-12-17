@@ -1,0 +1,79 @@
+{
+  "title": "7 penyebab QR code nggak bisa di-scan",
+  "project": "qrcraft",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tips QR",
+        "heading": "QR code kamu nggak bisa di-scan?",
+        "body": "Ini 7 penyebab paling sering, dan cara membereskannya.",
+        "art": "/assets/carousels/ill-qr-scan-fail.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Penyebab 1–4",
+        "heading": "Cek dulu yang ini",
+        "points": [
+          "Kontras kurang: QR terang di latar terang",
+          "Terlalu kecil untuk jarak scan-nya",
+          "Tanpa margin putih (quiet zone) di sekeliling",
+          "Warna terbalik: QR terang di latar gelap"
+        ],
+        "art": "/assets/carousels/ill-qr-scan-checks.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Penyebab 5–7",
+        "heading": "Lalu yang ini",
+        "points": [
+          "Logo terlalu besar menutupi data",
+          "Isi terlalu panjang, piksel jadi rapat",
+          "Cetakan buram, mengkilap atau melengkung"
+        ],
+        "art": "/assets/carousels/ill-qr-scan-print.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "1:10",
+        "label": "Aturan jarak",
+        "body": "Lebar QR minimal sepersepuluh jarak scan. Discan dari 1 meter? Buat minimal 10 cm.",
+        "art": "/assets/carousels/ill-qr-scan-distance.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Selalu tes sebelum cetak",
+        "body": "Scan dengan 2–3 HP berbeda, dari jarak dan cahaya yang sebenarnya.",
+        "art": "/assets/carousels/ill-qr-scan-test.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Bikin QR yang pasti terbaca",
+        "body": "QRcraft: atur warna, logo dan margin, langsung lihat hasilnya.",
+        "link": "qr.prcuisa.com",
+        "art": "/assets/carousels/ill-qr-scan-designer.webp"
+      }
+    }
+  ],
+  "caption": "QR code nggak bisa di-scan biasanya karena hal kecil: kontras, ukuran, margin atau logo yang kebesaran. Simpan carousel ini sebelum cetak QR berikutnya 👇",
+  "hashtags": [
+    "qrcode",
+    "umkm",
+    "tipsbisnis",
+    "desaingrafis",
+    "prcuisa"
+  ]
+}

@@ -1,0 +1,89 @@
+@import "../styles/tokens.css";
+@import "../styles/background.css";
+@import "../styles/motion.css";
+@import "../styles/blog.css";
+@import "../styles/carousel.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--nav-h);
+    background: var(--color-bg-dark);
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  /* Lenis drives the scroll; native smooth behaviour would fight it. */
+  html.lenis, html.lenis body { height: auto; }
+  html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: clip; }
+  body {
+    @apply bg-ink font-sans text-paper antialiased;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-electric);
+    color: var(--color-bg-dark);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .section-light :focus-visible { outline-color: var(--color-prcuisa); }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .frame {
+    @apply mx-auto w-full max-w-frame px-4 sm:px-8 lg:px-12;
+  }
+  .section {
+    @apply relative isolate py-24 sm:py-32 lg:py-40;
+  }
+  .section-light {
+    @apply bg-paper text-charcoal;
+    color-scheme: light;
+  }
+  .display {
+    font-size: clamp(2.6rem, 7.6vw, 7.5rem);
+    line-height: 0.92;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+  }
+  .h2 {
+    font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+    line-height: 0.98;
+    font-weight: 600;
+  }
+  .lede {
+    @apply max-w-[38rem] text-lg leading-relaxed sm:text-xl;
+    color: var(--text-dim);
+  }
+  .section-light .lede { color: rgb(var(--rgb-charcoal) / 0.82); }
+  /* Small technical annotation: indices, coordinates, statuses */
+  .annot {
+    @apply font-mono text-[0.72rem] uppercase leading-none tracking-[0.08em];
+    color: rgb(0 194 204 / 0.85);
+  }
+  .section-light .annot { color: var(--color-prcuisa); }
+  .hairline { border-color: var(--line-dark); }
+  .section-light .hairline { border-color: var(--line-light); }
+
+  /* Buttons that are not magnetic CTAs (filters, toggles) */
+  .chip {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-300;
+  }
+}

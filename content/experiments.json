@@ -1,0 +1,147 @@
+{
+  "items": [
+    {
+      "name": "Games Makanan Sehat",
+      "slug": "healthy-food-game",
+      "category": "Games",
+      "status": "experiment",
+      "note": "A browser mini game around healthy food choices.",
+      "year": "2026",
+      "stack": "HTML",
+      "demo": "https://ats.prcuisa.com/food-detective",
+      "repo": "https://github.com/prcuisa/games-makanan-sehat"
+    },
+    {
+      "name": "Agent PRCUISA",
+      "slug": "agent",
+      "category": "AI",
+      "status": "exploring",
+      "note": "A bilingual assistant that searches the web for current information.",
+      "year": "2026",
+      "stack": "TypeScript",
+      "demo": "https://agent.prcuisa.com",
+      "repo": "https://github.com/prcuisa/Prcuisa-Agent"
+    },
+    {
+      "name": "Solusi Bisnis",
+      "slug": "submit",
+      "category": "Utilities",
+      "status": "exploring",
+      "note": "Captures business needs and turns them into a PRD.",
+      "year": "2026",
+      "stack": "TypeScript",
+      "demo": "https://submit.prcuisa.com",
+      "repo": "https://github.com/prcuisa/submit"
+    },
+    {
+      "name": "PRD Studio",
+      "slug": "prd",
+      "category": "AI",
+      "status": "exploring",
+      "note": "AI-assisted product discovery that takes a rough idea through strategy to a structured PRD, labelling each output as provided, assumed or verified.",
+      "year": "2026",
+      "demo": "https://prd.prcuisa.com"
+    },
+    {
+      "name": "Chat",
+      "slug": "chat",
+      "category": "AI",
+      "status": "experiment",
+      "note": "A conversational interface experiment.",
+      "year": "2026",
+      "stack": "TypeScript",
+      "demo": "https://chat-mocha-kappa.vercel.app",
+      "repo": "https://github.com/prcuisa/chat"
+    },
+    {
+      "name": "Cyberpunk Search Engine",
+      "slug": "cyberpunk-search",
+      "category": "Web",
+      "status": "experiment",
+      "note": "A search interface study with a cyberpunk visual language.",
+      "year": "2025",
+      "stack": "TypeScript",
+      "repo": "https://github.com/prcuisa/Cyberpunk-Search-Engine"
+    },
+    {
+      "name": "Supply Chain Traceability",
+      "slug": "supply-chain",
+      "category": "Web3",
+      "status": "experiment",
+      "note": "Tracing goods through a supply chain on a shared ledger.",
+      "year": "2026",
+      "stack": "Python",
+      "demo": "https://supply-chain-traceability.vercel.app",
+      "repo": "https://github.com/prcuisa/Supply-Chain-Traceability"
+    },
+    {
+      "name": "Wallet Connect + Balance Viewer",
+      "slug": "wallet-viewer",
+      "category": "Web3",
+      "status": "experiment",
+      "note": "Connect a Web3 wallet and read its balance.",
+      "year": "2026",
+      "stack": "Python",
+      "demo": "https://web3-wallet-connect-balance-viewer.vercel.app",
+      "repo": "https://github.com/prcuisa/Web3-Wallet-Connect-Balance-Viewer"
+    },
+    {
+      "name": "Smart Contract Simple Storage",
+      "slug": "simple-storage",
+      "category": "Web3",
+      "status": "experiment",
+      "note": "A minimal smart contract that stores and reads a value.",
+      "year": "2026",
+      "stack": "Python",
+      "demo": "https://smart-contract-simple-storage.vercel.app",
+      "repo": "https://github.com/prcuisa/Smart-Contract-Simple-Storage"
+    },
+    {
+      "name": "Digital Identity Web3",
+      "slug": "digital-identity",
+      "category": "Web3",
+      "status": "experiment",
+      "note": "Exploring self-owned digital identity on Web3.",
+      "year": "2025",
+      "stack": "TypeScript",
+      "repo": "https://github.com/prcuisa/Digital-Identity-Web3"
+    },
+    {
+      "name": "Crawl",
+      "slug": "crawl",
+      "category": "Automation",
+      "status": "prototype",
+      "note": "Crawling and scheduled jobs that collect data for other tools.",
+      "year": "2026",
+      "stack": "TypeScript",
+      "demo": "https://crawl.prcuisa.com"
+    },
+    {
+      "name": "QR Pro",
+      "slug": "qr-pro",
+      "category": "Utilities",
+      "status": "experiment",
+      "note": "An earlier take on browser-based QR generation.",
+      "year": "2025",
+      "stack": "TypeScript",
+      "demo": "https://qr-pro-eight.vercel.app",
+      "repo": "https://github.com/prcuisa/QR-Pro"
+    },
+    {
+      "name": "Sensor-to-dashboard",
+      "slug": "iot",
+      "category": "Hardware & IoT",
+      "status": "exploring",
+      "note": "Microcontrollers, sensors and the pipeline that brings readings to a dashboard. No public build yet.",
+      "stack": "ESP32 · MQTT"
+    },
+    {
+      "name": "Smart office automation",
+      "slug": "smart-office",
+      "category": "Automation",
+      "status": "exploring",
+      "note": "Connecting office devices, networking and workflows. No public build yet.",
+      "stack": "IoT · Networking"
+    }
+  ]
+}

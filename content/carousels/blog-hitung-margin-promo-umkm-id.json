@@ -1,0 +1,70 @@
+{
+  "title": "Laris tapi sisa uang tipis? Hitung margin promo dulu",
+  "project": "",
+  "article": "hitung-margin-promo-umkm",
+  "lang": "id",
+  "accent": "coral",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "QR & UMKM",
+        "heading": "Ramai order, kok sisanya tipis?",
+        "body": "Uji margin promo UMKM dengan contoh harga, diskon, potongan platform, dan biaya per pesanan. Siapkan batas kuota sebelum membuka promonya.",
+        "art": "/assets/blog/ill-hitung-margin-promo-umkm.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Biaya keluar satu per satu",
+        "caption": "Cek produk, kemasan dan rincian potongan.",
+        "art": "/assets/blog/content/ill-hitung-margin-promo-umkm-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Simulasi satu pesanan",
+        "caption": "",
+        "art": "/assets/carousels/info-hitung-margin-promo-umkm-a.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "Rp3.000",
+        "label": "Sisa satu pesanan promo",
+        "body": "Dari contoh harga Rp30.000, diskon Rp5.000 dan biaya variabel Rp22.000."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Kunci promo sebelum mulai",
+        "caption": "",
+        "art": "/assets/carousels/info-hitung-margin-promo-umkm-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Hitung versi tokomu",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Diskon Rp5.000 bisa mengubah sisa satu pesanan. Lihat simulasi sebelum dan sesudah di carousel, lalu coba dengan biaya tokomu sendiri. Simpan rumusnya sebelum bikin promo berikutnya.",
+  "hashtags": [
+    "prcuisa",
+    "umkm",
+    "promo",
+    "margin"
+  ],
+  "linkedin": "",
+  "videoIdea": "Tampilkan dua pesanan dengan produk sama. Tambahkan potongan satu per satu pada pesanan promo sampai terlihat selisih sisa per pesanan."
+}

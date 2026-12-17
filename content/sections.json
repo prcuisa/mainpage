@@ -1,0 +1,39 @@
+{
+  "philosophy": {
+    "label": "Philosophy",
+    "heading": "Built beyond\nthe screen.",
+    "lede": "Technology exists beyond applications and interfaces. It connects software, hardware, infrastructure, and the physical world."
+  },
+  "disciplines": {
+    "label": "Disciplines",
+    "heading": "Four disciplines,\none practice.",
+    "lede": "Software, hardware, automation and research carry equal weight here. Most real problems cross all four."
+  },
+  "projects": {
+    "label": "Selected projects",
+    "heading": "Products in\ndaily use.",
+    "lede": "Each one runs at its own address and solves a problem someone actually had. Open any of them."
+  },
+  "experiments": {
+    "label": "Experiments & labs",
+    "heading": "Smaller things,\nbuilt to learn.",
+    "lede": "Games, Web3 studies, AI prototypes and hardware tracks. Rougher than the products above, and marked as such."
+  },
+  "process": {
+    "label": "Approach",
+    "heading": "From ideas to\nworking systems.",
+    "lede": "Four stages, repeated. The last one feeds the first."
+  },
+  "about": {
+    "label": "About the maker"
+  },
+  "donation": {
+    "label": "Support development",
+    "heading": "Support independent\ninnovation.",
+    "lede": "Your support helps maintain existing projects, improve infrastructure, and bring new ideas to life.",
+    "points": [
+      "Donations are optional.",
+      "Free projects stay free. No paywall."
+    ]
+  }
+}

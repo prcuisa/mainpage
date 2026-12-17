@@ -1,0 +1,111 @@
+{
+  "title": "Code — case study",
+  "project": "code",
+  "article": "code-case-study",
+  "lang": "en",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Case study",
+        "heading": "How I built a VS Code-style IDE for the iPad",
+        "body": "PRCUISA IDE runs entirely in the browser.",
+        "image": "/assets/carousels/code-editor.webp"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "eyebrow": "The problem",
+        "heading": "Learning to code still assumes a laptop",
+        "body": "Many students and builders only have an iPad or a phone. Browser editors often need an account, a server container or a steady connection."
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Goals",
+        "heading": "What it had to do",
+        "points": [
+          "Nothing to install, no account",
+          "Projects stay on the device and work offline",
+          "Usable with fingers, fast with a keyboard",
+          "A real workflow: preview, terminal, AI, GitHub"
+        ]
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Architecture",
+        "heading": "Everything in the browser",
+        "points": [
+          "Monaco, the engine behind VS Code",
+          "A dev server inside the service worker",
+          "psh, a virtual shell with Node, Python and npm",
+          "Bring-your-own-key AI agent",
+          "Thin Vercel functions only for relays"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Hard part #1",
+        "heading": "A dev server with no server",
+        "caption": "The service worker reads files from IndexedDB, transpiles JSX and TypeScript and rewrites imports to esm.sh.",
+        "image": "/assets/carousels/code-welcome.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Hard part #2",
+        "heading": "Editing with fingers",
+        "caption": "A selection toolbar and a row of symbol keys above the on-screen keyboard.",
+        "image": "/assets/carousels/code-mobile.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "One layout",
+        "heading": "Three screen sizes",
+        "steps": [
+          "Laptop: preview beside the editor",
+          "iPad: the same, touch friendly",
+          "Phone: editor and preview take turns",
+          "Navigation moves to the bottom"
+        ]
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "What I learned",
+        "body": "The service worker is a capable runtime. Touch needs its own controls. Keep the server thin."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Open PRCUISA IDE",
+        "body": "Free, installable, works offline.",
+        "link": "code.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Case study: how I built PRCUISA IDE, a VS Code-style editor that runs entirely in the browser 💻\n\nMonaco, a dev server inside a service worker, a virtual terminal, an AI agent and GitHub, so an iPad is enough to write and ship code.\n\nSwipe for the architecture and the hard parts 👉",
+  "hashtags": [
+    "casestudy",
+    "buildinpublic",
+    "webdev",
+    "javascript",
+    "ipad",
+    "coding",
+    "prcuisa"
+  ],
+  "linkedin": "Can an iPad replace a laptop for writing and shipping code? I wanted to find out, so I built one.\n\nLearning to code still assumes a laptop. Plenty of students and builders have an iPad or a phone instead, and most browser editors need an account, a server-side container or a steady connection.\n\nPRCUISA IDE is a VS Code-style editor that lives entirely in the browser:\n\n→ Monaco, the engine behind VS Code, with Emmet, Prettier and IntelliSense.\n→ A development server inside the service worker. It reads files from IndexedDB, transpiles JSX, TSX and TypeScript on the fly and rewrites bare imports to esm.sh. To your code it looks like a normal dev server.\n→ psh, a virtual shell with pipes and redirects, plus node, python (Pyodide), npm and git.\n→ A bring-your-own-key AI agent that edits files, runs the preview and fixes console errors, with every change undoable.\n→ GitHub: clone, diff, commit, push, pull with a 3-way merge, publish to Pages.\n→ The only server code is a couple of small Vercel functions for relays. Projects and API keys stay on the device.\n\nThe hardest part wasn't the compiler. It was touch. Monaco is built for a mouse, so the editor got its own selection toolbar and a row of symbol keys above the on-screen keyboard.\n\nWhat I learned:\n1. The service worker is a surprisingly capable runtime.\n2. Touch needs its own controls, not just shortcuts.\n3. Keep the server thin and let the device do the work.\n\nFree, installable and offline: https://code.prcuisa.com\n\nFull case study: https://prcuisa.com/blog/code-case-study\n\n#CaseStudy #WebDevelopment #JavaScript #PWA #BuildInPublic"
+}

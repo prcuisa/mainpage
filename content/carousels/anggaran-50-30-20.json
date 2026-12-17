@@ -1,0 +1,79 @@
+{
+  "title": "Metode 50/30/20 untuk gaji Indonesia",
+  "project": "celengan",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Keuangan keluarga",
+        "heading": "Gaji habis sebelum akhir bulan?",
+        "body": "Coba metode 50/30/20: sederhana dan gampang diikuti.",
+        "art": "/assets/carousels/ill-anggaran-cover.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Pembagiannya",
+        "heading": "Bagi penghasilan jadi 3",
+        "points": [
+          "50% kebutuhan: makan, sewa, listrik, transport",
+          "30% keinginan: jajan, hiburan, langganan",
+          "20% tabungan, dana darurat dan cicilan utang"
+        ],
+        "art": "/assets/carousels/ill-anggaran-split.webp"
+      }
+    },
+    {
+      "discriminant": "stat",
+      "value": {
+        "value": "Rp1 jt",
+        "label": "Ditabung dari gaji Rp5 juta",
+        "body": "Rp2,5 juta kebutuhan, Rp1,5 juta keinginan, Rp1 juta ditabung.",
+        "art": "/assets/carousels/ill-anggaran-saved.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Kebutuhan lebih dari 50%?",
+        "body": "Wajar di kota besar. Mulai dari 60/20/20, yang penting tabungan tetap jalan dan dicatat.",
+        "art": "/assets/carousels/ill-anggaran-city.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "Mulai minggu ini",
+        "heading": "Cara menjalankannya",
+        "steps": [
+          "Catat semua pengeluaran 1 bulan",
+          "Kelompokkan: kebutuhan, keinginan, tabungan",
+          "Sisihkan tabungan di awal bulan",
+          "Cek tiap minggu, sesuaikan"
+        ],
+        "art": "/assets/carousels/ill-anggaran-steps.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Catat bareng pasangan",
+        "body": "Celengan: buku kas keluarga gratis di web.",
+        "link": "cashflow.prcuisa.com",
+        "art": "/assets/carousels/ill-anggaran-couple.webp"
+      }
+    }
+  ],
+  "caption": "Metode 50/30/20: 50% kebutuhan, 30% keinginan, 20% tabungan. Simpel, tapi kuncinya tetap satu: dicatat. Coba mulai bulan ini 💸",
+  "hashtags": [
+    "keuangankeluarga",
+    "aturgaji",
+    "menabung",
+    "financialplanning",
+    "prcuisa"
+  ]
+}

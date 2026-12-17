@@ -1,0 +1,34 @@
+{
+  "layers": [
+    {
+      "key": "interface",
+      "label": "Interface",
+      "note": "screens · apps",
+      "accent": "electric"
+    },
+    {
+      "key": "software",
+      "label": "Software",
+      "note": "services · data",
+      "accent": "teal"
+    },
+    {
+      "key": "network",
+      "label": "Network",
+      "note": "protocols · infra",
+      "accent": "violet"
+    },
+    {
+      "key": "hardware",
+      "label": "Hardware",
+      "note": "boards · sensors",
+      "accent": "lime"
+    },
+    {
+      "key": "physical",
+      "label": "Physical world",
+      "note": "people · places",
+      "accent": "coral"
+    }
+  ]
+}

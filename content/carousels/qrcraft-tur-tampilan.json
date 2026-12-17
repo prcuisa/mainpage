@@ -1,0 +1,97 @@
+{
+  "title": "QRcraft — tur tampilan",
+  "project": "qrcraft",
+  "article": "qrcraft-ui-tour",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tur tampilan",
+        "heading": "QR code yang nggak membosankan",
+        "body": "Desain QR langsung di browser.",
+        "image": "/assets/carousels/qrcraft-whatsapp.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "01 · Beranda",
+        "heading": "QR code, dibuat di browser",
+        "caption": "10 tipe konten, preview langsung, tanpa server.",
+        "image": "/assets/carousels/qrcraft-hero.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "02 · WhatsApp + PRCUISA",
+        "heading": "Scan langsung buka chat",
+        "caption": "Preset PRCUISA: gradien teal, piksel bulat, sudut titik.",
+        "image": "/assets/carousels/qrcraft-whatsapp.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "03 · WiFi + Electric",
+        "heading": "Tamu tinggal scan, langsung konek",
+        "caption": "Gradien cyan ke ungu di atas latar gelap.",
+        "image": "/assets/carousels/qrcraft-wifi-electric.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "04 · Logo",
+        "heading": "Logo sendiri di tengah",
+        "caption": "Atur ukuran logo dan sembunyikan piksel di baliknya.",
+        "image": "/assets/carousels/qrcraft-logo.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "05 · Tema gelap",
+        "heading": "Terang atau gelap, kamu pilih",
+        "caption": "Pilihan tema disimpan di browser.",
+        "image": "/assets/carousels/qrcraft-dark.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Di HP",
+        "heading": "Hasilnya selalu kelihatan",
+        "caption": "Preview dan tombol unduh tampil paling atas.",
+        "image": "/assets/carousels/qrcraft-mobile.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Tes sebelum cetak",
+        "body": "Kontras tinggi dan error correction H bikin QR lebih tahan, apalagi pakai logo."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Bikin QR-mu sekarang",
+        "body": "Gratis, tanpa akun, tanpa watermark.",
+        "link": "qr.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Tur tampilan QRcraft 🎨\n\nBikin QR untuk link, WhatsApp, WiFi, vCard, lokasi sampai event, lalu pilih dari 8 preset, pakai gradien, tambah logo sendiri, dan pilih tema terang atau gelap. Semuanya digambar di browser, data tidak dikirim ke server.\n\nGeser untuk lihat contohnya 👉",
+  "hashtags": [
+    "qrcode",
+    "qrgenerator",
+    "desain",
+    "umkm",
+    "wifi",
+    "prcuisa"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "key": "software",
+      "title": "Software & Digital Systems",
+      "body": "Products people open every day, and the systems behind them.",
+      "topics": [
+        "Web applications",
+        "SaaS platforms",
+        "Developer tools",
+        "AI-powered applications",
+        "Business systems",
+        "Blockchain experiments"
+      ],
+      "accent": "electric"
+    },
+    {
+      "key": "hardware",
+      "title": "Hardware & Engineering",
+      "body": "Physical builds, from a workstation to a board on the bench.",
+      "topics": [
+        "PC building",
+        "Embedded systems",
+        "Electronics",
+        "Microcontrollers",
+        "Hardware integration",
+        "Engineering prototypes"
+      ],
+      "accent": "lime"
+    },
+    {
+      "key": "automation",
+      "title": "Automation & Infrastructure",
+      "body": "The quiet layer that moves data and runs work without being asked.",
+      "topics": [
+        "AI agents",
+        "Workflow automation",
+        "IoT",
+        "Networking",
+        "Smart office systems",
+        "Infrastructure integration"
+      ],
+      "accent": "violet"
+    },
+    {
+      "key": "research",
+      "title": "Research & Experiments",
+      "body": "Ideas tested quickly, kept if they hold up.",
+      "topics": [
+        "Prototypes",
+        "Mini games",
+        "Emerging technologies",
+        "Proof-of-concepts",
+        "Unconventional engineering"
+      ],
+      "accent": "coral"
+    }
+  ]
+}

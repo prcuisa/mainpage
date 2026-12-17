@@ -1,0 +1,131 @@
+/*
+ * PRCUISA Electric — design tokens. Single source of truth for colour, type and motion.
+ * Brand hues are fixed; neutrals are tuned for contrast (warm paper, teal-tinted ink).
+ */
+:root {
+  /* Brand */
+  --color-prcuisa: #009aa5; /* Primary teal */
+  --color-charcoal: #434242;
+  --color-electric: #00c2cc;
+  --color-violet: #a78bfa;
+  --color-lime: #c8f169;
+  --color-coral: #ff806e;
+
+  /* Neutrals */
+  --color-bg-dark: #0d1314;
+  --color-surface-dark: #141d1f;
+  --color-surface-raised: #1c282a;
+  --color-bg-light: #f5f4f0;
+  --color-surface-light: #ebe9e3;
+  --color-white: #ffffff;
+
+  /* RGB channels for Tailwind opacity modifiers */
+  --rgb-prcuisa: 0 154 165;
+  --rgb-charcoal: 67 66 66;
+  --rgb-electric: 0 194 204;
+  --rgb-violet: 167 139 250;
+  --rgb-lime: 200 241 105;
+  --rgb-coral: 255 128 110;
+  --rgb-bg-dark: 13 19 20;
+  --rgb-surface-dark: 20 29 31;
+  --rgb-surface-raised: 28 40 42;
+  --rgb-bg-light: 245 244 240;
+  --rgb-surface-light: 235 233 227;
+  --rgb-card: 255 255 255;
+
+  /* Isometric plates in the philosophy visual */
+  --iso-top: #fbfaf7;
+  --iso-left: #dcd9d1;
+  --iso-right: #cfccc3;
+
+  /* Derived lines and text, never new hues */
+  --line-dark: rgb(0 194 204 / 0.13);
+  --line-light: rgb(var(--rgb-charcoal) / 0.14);
+  --text-dim: rgb(245 244 240 / 0.66);
+
+  /* Type: set by next/font in app/layout.tsx, with system fallbacks */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Motion: one easing family across CSS and Framer Motion (see lib/animations.ts) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.25s;
+  --dur-base: 0.5s;
+  --dur-slow: 0.9s;
+
+  --nav-h: 4.25rem;
+
+  /* Written by the pointer tracker */
+  --mx: 50%;
+  --my: 40%;
+}
+
+/* Theme-driven brand colours: the mark's own light/dark gradients, and the hero field. */
+:root {
+  --logo-start: #00e5ff;
+  --logo-end: #ffffff;
+  --field-node: 0, 194, 204;
+  --field-hot: 200, 241, 105;
+  --field-packet: 0, 229, 255;
+}
+
+/*
+ * Light mode: everything is light. The sections that are dark by design (.section-dark:
+ * nav, hero, disciplines, experiments, footer) swap their tokens to paper tones, and
+ * accents are deepened so they stay readable on a light ground.
+ * text-paper becomes ink and bg-ink becomes paper, so inverted pills and buttons still work.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  background: #f5f4f0;
+  --logo-start: #009aa5;
+  --logo-end: #434242;
+}
+:root[data-theme="light"] body { background-color: #f5f4f0; color: #1e2223; }
+:root[data-theme="light"] .section-dark {
+  color-scheme: light;
+  --rgb-bg-dark: 236 235 230;
+  --rgb-surface-dark: 228 226 220;
+  --rgb-surface-raised: 255 255 255;
+  --color-bg-dark: #ecebe6;
+  --color-surface-dark: #e4e2dc;
+  --color-surface-raised: #ffffff;
+  --rgb-bg-light: 30 34 35;
+  --color-bg-light: #1e2223;
+  --rgb-electric: 0 122 131;
+  --color-electric: #007a83;
+  --rgb-lime: 74 122 10;
+  --color-lime: #4a7a0a;
+  --rgb-violet: 109 76 214;
+  --color-violet: #6d4cd6;
+  --rgb-coral: 201 74 54;
+  --color-coral: #c94a36;
+  --line-dark: rgb(30 34 35 / 0.12);
+  --text-dim: rgb(30 34 35 / 0.7);
+  --field-node: 0, 122, 131;
+  --field-hot: 74, 122, 10;
+  --field-packet: 0, 154, 165;
+}
+:root[data-theme="light"] .section-dark .annot { color: var(--color-prcuisa); }
+
+/*
+ * Dark mode: everything is dark. The paper sections swap their tokens to ink tones.
+ * Because bg-paper / text-charcoal / bg-charcoal all point at these channels,
+ * buttons invert automatically (charcoal fill becomes light, paper text becomes dark).
+ */
+:root[data-theme="dark"] .section-light {
+  color-scheme: dark;
+  --rgb-bg-light: 17 26 28;
+  --rgb-surface-light: 21 32 34;
+  --rgb-charcoal: 233 231 225;
+  --rgb-card: 26 38 41;
+  --color-bg-light: #111a1c;
+  --color-surface-light: #152022;
+  --color-charcoal: #e9e7e1;
+  --iso-top: #1c2a2d;
+  --iso-left: #142023;
+  --iso-right: #0f181a;
+  --line-light: rgb(233 231 225 / 0.12);
+}

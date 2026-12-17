@@ -1,0 +1,71 @@
+{
+  "title": "Bisa ngoding di iPad?",
+  "project": "code",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Coding & tablet",
+        "heading": "Bisa ngoding pakai iPad?",
+        "body": "Bisa, untuk web. Ini setup yang aku pakai.",
+        "art": "/assets/carousels/ill-coding-ipad-cover.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Yang bisa",
+        "heading": "Cocok untuk",
+        "points": [
+          "HTML, CSS dan JavaScript",
+          "Belajar coding dari nol",
+          "Edit cepat dan preview langsung",
+          "Coding di mana saja tanpa laptop"
+        ],
+        "art": "/assets/carousels/ill-coding-ipad-web.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Setup",
+        "heading": "Yang dibutuhkan",
+        "points": [
+          "iPad (model apa pun yang masih update)",
+          "Keyboard Bluetooth atau keyboard case",
+          "Editor kode di browser",
+          "Opsional: mouse atau trackpad"
+        ],
+        "art": "/assets/carousels/ill-coding-ipad-gear.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "note",
+        "heading": "Batasannya",
+        "body": "Proyek yang butuh terminal, Docker atau build berat tetap lebih nyaman di laptop.",
+        "art": "/assets/carousels/ill-coding-ipad-limits.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Coba editor di browser",
+        "body": "Code: file, tab dan live preview, gratis.",
+        "link": "code.prcuisa.com",
+        "art": "/assets/carousels/ill-coding-ipad-run.webp"
+      }
+    }
+  ],
+  "caption": "iPad bisa jadi alat belajar coding yang enak, terutama untuk web. Ini setup simpelnya, plus batasan yang perlu kamu tahu 💻",
+  "hashtags": [
+    "belajarcoding",
+    "ipad",
+    "webdeveloper",
+    "programmer",
+    "prcuisa"
+  ]
+}

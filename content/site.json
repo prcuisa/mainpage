@@ -1,0 +1,29 @@
+{
+  "name": "PRCUISA",
+  "url": "https://prcuisa.com",
+  "identity": "Independent Technology Lab",
+  "tagline": "Building Products. Engineering Systems. Exploring Possibilities.",
+  "headline": [
+    "Technology is not a boundary.",
+    "It’s a starting point."
+  ],
+  "heroTyping": {
+    "lead": "It’s a",
+    "words": [
+      "starting point",
+      "launchpad",
+      "workbench",
+      "blueprint",
+      "playground",
+      "working system"
+    ]
+  },
+  "summary": "An independent technology lab working across software, hardware, automation, and experimental engineering.",
+  "description": "An independent technology lab exploring the intersection of software, hardware, automation, and engineering. PRCUISA builds useful products, experiments with emerging technologies, and develops integrated systems that solve real-world problems.",
+  "footerTagline": "Independent thinking. Practical engineering.",
+  "maker": {
+    "name": "Ecsa Ahcri Pracasa",
+    "role": "Product & Systems Engineer",
+    "bio": "An independent builder working across digital products, software systems, hardware integration, and technology experiments."
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "title": "Celengan — case study",
+  "project": "celengan",
+  "article": "celengan-case-study",
+  "lang": "en",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Case study",
+        "heading": "How I built a shared cash book for families",
+        "body": "Celengan: one book, many wallets, every family member.",
+        "image": "/assets/carousels/celengan-beranda.webp"
+      }
+    },
+    {
+      "discriminant": "text",
+      "value": {
+        "eyebrow": "The problem",
+        "heading": "Nobody knows how much is left",
+        "body": "Cash, two banks, e-wallets, a credit card, and everyone pays from a different one. Personal finance apps assume one person. Families need one shared book with many writers."
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Constraints",
+        "heading": "What shaped the design",
+        "points": [
+          "Free to run on Firebase and Supabase free plans",
+          "Works on phone, iPad and laptop, installable",
+          "Correct money: paired transfers, Jakarta time, no duplicates",
+          "One family's data readable only by that family"
+        ]
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Architecture",
+        "heading": "A small, boring stack",
+        "points": [
+          "One index.html, no framework, no build step",
+          "Firebase Auth for email and Google login",
+          "Supabase Postgres with row-level security",
+          "Rules in triggers and RPCs, not only the UI",
+          "Service worker for the app shell, never money data"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Hard part #1",
+        "heading": "Money rules live in the database",
+        "caption": "is_member, is_writer and is_head policies on every table. The UI can be bypassed; Postgres cannot.",
+        "image": "/assets/carousels/celengan-anggaran.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "Hard part #2",
+        "heading": "Recording without typing",
+        "steps": [
+          "Quick entry: \"bensin 50rb\" fills itself in",
+          "Paste or share a bank notification",
+          "Import a bank statement as CSV",
+          "Capture Android notifications from 23 apps"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "What shipped",
+        "heading": "Budgets, bills, goals and reports",
+        "caption": "Roles for head, member and child, a 12-month trend and a full change history.",
+        "image": "/assets/carousels/celengan-mobile.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "What I learned",
+        "body": "Put money rules in the database. Lower the cost of every entry. A single file goes a long way if the code stays organised."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Try the demo",
+        "body": "A year of sample data, nothing saved.",
+        "link": "cashflow.prcuisa.com/?demo"
+      }
+    }
+  ],
+  "caption": "Case study: how I built Celengan, a shared cash book for families 🧾\n\nOne household, many wallets, one book. Built as a single HTML file on free Firebase and Supabase plans, with money rules enforced by Postgres.\n\nSwipe for the problem, the stack and what I learned 👉",
+  "hashtags": [
+    "casestudy",
+    "buildinpublic",
+    "supabase",
+    "firebase",
+    "webdev",
+    "pwa",
+    "prcuisa"
+  ],
+  "linkedin": "Most finance apps assume one person with one set of accounts. Real households don't work that way.\n\nIn many families, money sits in cash, two or three bank accounts, e-wallets and a credit card, and everyone pays from a different one. At the end of the month nobody can answer: how much do we actually have left?\n\nSo I built Celengan, a shared cash book for families in Bahasa Indonesia. One book, many writers, every entry showing who recorded it and which wallet the money came from.\n\nA few decisions that shaped it:\n\n→ One index.html, no framework, no build step. Fast to load, easy to host.\n→ Firebase Authentication for login, Supabase Postgres for data. Firebase tokens are accepted as third-party auth, so one login protects every row.\n→ Money rules live in the database: row-level security policies, triggers that stop two families' data from mixing, RPCs for sensitive operations. The UI can be bypassed; Postgres cannot.\n→ Recording without typing: quick entry like \"bensin 50rb\", pasting a bank notification, CSV import, and optional capture of Android notifications from 23 bank and e-wallet apps.\n→ A period engine so a budget can start on payday and a bill due on the 31st survives February.\n\nWhat I learned:\n1. Put money rules next to the data.\n2. Lowering the effort of each entry matters more than another chart.\n3. A single file goes a long way, as long as the code stays organised.\n\nIt runs entirely on free plans. There's a demo with a year of sample data, nothing saved: https://cashflow.prcuisa.com/?demo\n\nFull case study: https://prcuisa.com/blog/celengan-case-study\n\n#CaseStudy #WebDevelopment #Supabase #Firebase #BuildInPublic"
+}

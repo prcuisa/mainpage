@@ -1,0 +1,417 @@
+{
+  "items": [
+    {
+      "name": "Celengan",
+      "slug": "celengan",
+      "category": "Family finance",
+      "summary": "A shared family cash book: record spending together with your partner and keep balances, budgets and bills on one screen. Works on Android, iPhone, iPad and PC.",
+      "status": "live",
+      "href": "https://cashflow.prcuisa.com",
+      "domain": "cashflow.prcuisa.com",
+      "image": "/assets/projects/celengan-landing.webp",
+      "accent": "teal",
+      "size": "half",
+      "platforms": "Web app — Android, iPhone, iPad and PC",
+      "highlights": [
+        "Record spending together with your partner in one shared book",
+        "Balances across every wallet, with monthly income and spending",
+        "Budgets per category and recurring bills",
+        "Payday schedule, instalments and money owed",
+        "Savings targets and 12-month reports",
+        "Import bank statements; the data stays with your family"
+      ],
+      "seoTitle": "Celengan — Family Cash Book (Buku Kas Keluarga)",
+      "seoDescription": "Celengan is a free family cash book: record spending with your partner and track balances, budgets, bills and savings goals on one screen.",
+      "keywords": [
+        "Celengan",
+        "buku kas keluarga",
+        "aplikasi keuangan keluarga",
+        "family budget app",
+        "catat pengeluaran",
+        "anggaran keluarga"
+      ],
+      "screens": [
+        {
+          "image": "/assets/projects/celengan-beranda.webp",
+          "title": "Home",
+          "caption": "The family dashboard: transactions waiting to be checked, total balance across every wallet, this month’s income and spending, and upcoming bills.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/celengan-catatan.webp",
+          "title": "Records",
+          "caption": "Every income, expense and transfer for the month, searchable and filterable by member, wallet and category, with CSV import.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/celengan-anggaran.webp",
+          "title": "Budgets",
+          "caption": "Envelope-style budgets per category, showing what has been spent, what is left and what carried over from last month.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/celengan-tagihan.webp",
+          "title": "Bills",
+          "caption": "Recurring bills with due dates and a Pay button, next to instalments and money owed or lent.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/celengan-target.webp",
+          "title": "Savings goals",
+          "caption": "Savings targets with progress rings, deadlines and the amount needed each month.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/celengan-laporan.webp",
+          "title": "Reports",
+          "caption": "A 12-month trend, where the money went by category and who spent it.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/celengan-mobile.webp",
+          "title": "On a phone",
+          "caption": "The same book on a phone, with a bottom tab bar and a big button to record a transaction.",
+          "device": "mobile"
+        }
+      ]
+    },
+    {
+      "name": "Code",
+      "slug": "code",
+      "category": "Developer tools",
+      "summary": "A VS Code–style editor that runs entirely in the browser, built for the iPad and comfortable on phones and desktop. Write, run and publish with live preview, a terminal, an AI coding agent and GitHub integration. Installable, works offline, and projects stay on your device.",
+      "status": "live",
+      "href": "https://code.prcuisa.com/tentang",
+      "domain": "code.prcuisa.com",
+      "image": "/assets/projects/code-editor.webp",
+      "accent": "coral",
+      "size": "half",
+      "platforms": "Browser — iPad, Android, iPhone and desktop; installable",
+      "highlights": [
+        "VS Code–style editor with an explorer, tabs and command palette",
+        "Live preview with a built-in console",
+        "Terminal and an AI coding agent (Gemini, Claude, GPT, Ollama)",
+        "Clone from GitHub, import a ZIP or start from a template",
+        "Prettier formatting, multi-cursor and familiar shortcuts",
+        "Works offline; projects are stored on your own device"
+      ],
+      "seoTitle": "Code — Browser Code Editor for iPad",
+      "seoDescription": "A VS Code–style editor that runs in the browser, built for the iPad: live preview, terminal, AI coding agent and GitHub. Installable and offline.",
+      "keywords": [
+        "code editor iPad",
+        "browser code editor",
+        "web IDE",
+        "HTML CSS JavaScript editor",
+        "PRCUISA IDE",
+        "editor kode iPad"
+      ],
+      "screens": [
+        {
+          "image": "/assets/projects/code-welcome.webp",
+          "title": "Welcome screen",
+          "caption": "Start a file or project, open a ZIP, clone from GitHub or ask the AI agent, with every keyboard shortcut listed.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/code-editor.webp",
+          "title": "Editor and live preview",
+          "caption": "Explorer, tabs and the code editor on the left; the live preview and its console on the right, updating as you type.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/code-tentang.webp",
+          "title": "About page",
+          "caption": "The public page at code.prcuisa.com/tentang explains the features and how to install the editor on a home screen.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/code-mobile.webp",
+          "title": "On a phone",
+          "caption": "The editor adapts to small screens, with a bottom toolbar and an extra key row for code symbols.",
+          "device": "mobile"
+        }
+      ]
+    },
+    {
+      "name": "Markets",
+      "slug": "markets",
+      "category": "Market intelligence & learning",
+      "summary": "Crypto and tokenized US stock markets in one terminal: market breadth, a pair scanner, about 470 Ondo tokenized US stocks and ETFs, charts with 32 free indicators and rule-based signals, plus a free Academy to learn chart reading. Paper mode only; live trading is disabled.",
+      "status": "live",
+      "href": "https://markets.prcuisa.com",
+      "domain": "markets.prcuisa.com",
+      "image": "/assets/projects/markets-chart.webp",
+      "accent": "lime",
+      "size": "full",
+      "platforms": "Web app — desktop, tablet and phone",
+      "highlights": [
+        "Public spot data from Binance, Bybit and OKX, switchable in one tap",
+        "Overview of spot USDT market breadth, benchmarks, top gainers and losers",
+        "Scanner of every spot USDT pair: search, minimum-volume filter, sortable columns and spreads",
+        "US Stocks: about 470 Ondo tokenized US stocks, ETFs and portfolios with search, type filters, 7-day sparklines and top movers",
+        "Per-stock chart (1 day to 1 year) with EMA 20/50, Auto Fibonacci, the 4-hour rule-based signal, key stats and token contracts",
+        "Candlestick charts from 1 minute to 1 week with 32 free indicators, including Auto Fibonacci, Ichimoku and Supertrend",
+        "Deterministic signals with entry, stop, target and risk/reward, a rule-agreement score and every check listed",
+        "Scores are explained as rule agreement, never as a probability of profit",
+        "Academy in Bahasa Indonesia: 16 interactive lessons in 4 tracks, chart practice on real history and a trade simulator",
+        "Paper mode: analysis and learning only, no live trading"
+      ],
+      "seoTitle": "Markets — Crypto & Tokenized US Stocks Intelligence",
+      "seoDescription": "Crypto and tokenized US stock market data, a pair scanner, 32 free indicators and rule-based signals, plus a free chart-reading Academy.",
+      "keywords": [
+        "crypto market analysis",
+        "crypto scanner",
+        "tokenized US stocks",
+        "Ondo Global Markets",
+        "free crypto indicators",
+        "auto fibonacci",
+        "belajar trading crypto",
+        "analisis pasar kripto",
+        "PRCUISA Markets"
+      ],
+      "screens": [
+        {
+          "image": "/assets/projects/markets-overview.webp",
+          "title": "Overview",
+          "caption": "“Read the market, not the noise.” Spot USDT market breadth (pairs tracked, liquid pairs, advancers, decliners, median change, volume), benchmarks, top gainers and losers, and the platform roadmap.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-scanner.webp",
+          "title": "Scanner",
+          "caption": "Every spot USDT pair on the chosen exchange in one table: last price, 24-hour change and range, volume and spread. Search, filter by minimum volume and sort any column.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-stocks.webp",
+          "title": "US Stocks",
+          "caption": "About 470 Ondo tokenized US stocks, ETFs and portfolios, priced via CoinGecko: top gainers and losers, search, type filters (stocks, ETFs, Ondo portfolios), sorting and 7-day sparklines.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-stock.webp",
+          "title": "Stock chart and signal",
+          "caption": "Each stock has a candlestick chart from 1 day to 1 year with EMA 20/50, the same rule engine on 4-hour candles, Auto Fibonacci, key stats and its token contracts per chain.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-chart.webp",
+          "title": "Chart with Auto Fibonacci",
+          "caption": "Candlesticks and volume from 1 minute to 1 week. Here with EMA 20/50, RSI and Auto Fibonacci, which draws retracement and extension levels from the latest swing.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-indicators.webp",
+          "title": "Indicator library",
+          "caption": "32 free indicators grouped by trend, momentum, volatility and volume. Add up to 20, edit their settings, hide or remove them; the setup is saved in your browser.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-signal.webp",
+          "title": "Signal and reasoning",
+          "caption": "The deterministic signal with its rule-agreement score, every directional check and gate (pass or fail), the reasoning, market regime and timestamps, next to the latest indicator readings.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-academy.webp",
+          "title": "Academy",
+          "caption": "A free course in Bahasa Indonesia: 16 lessons in 4 tracks, from candlesticks to risk management and trading psychology, with XP, ranks and progress kept in your browser.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-lesson.webp",
+          "title": "Interactive lesson",
+          "caption": "Each lesson is a step-by-step player with an interactive chart and a quiz. Here the Fibonacci lesson draws the levels and asks where the pullback is likely to stop.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-practice.webp",
+          "title": "Chart practice",
+          "caption": "A real chart from a random moment in the past, with the next 12 candles hidden. Guess up or down, then see what actually happened.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-simulator.webp",
+          "title": "Trade simulator",
+          "caption": "Drag the stop-loss and take-profit on a real historical chart, execute, and replay until one is hit. Results are logged in R (multiples of risk).",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/markets-mobile.webp",
+          "title": "Chart on a phone",
+          "caption": "Exchange, timeframe and strict or aggressive mode sit above the chart, within thumb reach.",
+          "device": "mobile"
+        },
+        {
+          "image": "/assets/projects/markets-mobile-stocks.webp",
+          "title": "US Stocks on a phone",
+          "caption": "On a phone the movers swipe sideways and the stock list becomes compact cards.",
+          "device": "mobile"
+        }
+      ]
+    },
+    {
+      "name": "QRcraft",
+      "slug": "qrcraft",
+      "category": "Utility",
+      "summary": "Design QR codes in the browser for links, WhatsApp, Wi-Fi, vCards, locations and events, with gradients, your own logo, light and dark themes and a live preview.",
+      "status": "live",
+      "href": "https://qr.prcuisa.com",
+      "domain": "qr.prcuisa.com",
+      "image": "/assets/projects/qrcraft-whatsapp.webp",
+      "accent": "electric",
+      "size": "half",
+      "platforms": "Web app",
+      "highlights": [
+        "10 content types: link, text, email, phone, SMS, WhatsApp, Wi-Fi, vCard, location and calendar event",
+        "8 quick presets: PRCUISA, Classic, Rounded, Dots, Electric, Coral, Lime and Mono",
+        "Six pixel shapes, separate corner styles, solid or gradient colour (linear or radial) and a transparent background",
+        "Put your logo in the middle, set its size and hide the pixels behind it",
+        "Size from 160 to 1024 px, margin and error correction L, M, Q or H",
+        "Light and dark theme, remembered in your browser",
+        "Download as PNG, SVG, JPEG or WebP, or copy the image",
+        "Runs 100% in the browser: no account, no watermark, no tracking"
+      ],
+      "seoTitle": "QRcraft — Free QR Code Generator",
+      "seoDescription": "Free QR code generator in the browser: links, WhatsApp, Wi-Fi, vCards, locations and events, with gradients, your own logo and PNG/SVG/JPEG/WebP export. No account, no watermark.",
+      "keywords": [
+        "QR code generator",
+        "buat QR code",
+        "QR generator gratis",
+        "WhatsApp QR code",
+        "WiFi QR code",
+        "QRcraft"
+      ],
+      "screens": [
+        {
+          "image": "/assets/projects/qrcraft-hero.webp",
+          "title": "QR code, made in the browser",
+          "caption": "Pick one of ten content types, fill in the details and the preview updates as you type. Nothing is sent to a server.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qrcraft-whatsapp.webp",
+          "title": "WhatsApp, PRCUISA preset",
+          "caption": "A WhatsApp chat QR with an opening message, styled with the PRCUISA preset: teal-to-ink gradient, rounded pixels and dotted corners.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qrcraft-wifi-electric.webp",
+          "title": "Wi-Fi, Electric gradient",
+          "caption": "A Wi-Fi QR (network name, password, encryption) with the Electric preset: a cyan-to-violet gradient on a dark background.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qrcraft-logo.webp",
+          "title": "Your logo in the middle",
+          "caption": "Upload a logo, set its size and hide the pixels behind it. Here a link to prcuisa.com with the Coral preset.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qrcraft-dark.webp",
+          "title": "Dark theme",
+          "caption": "Switch to the dark theme from the header; your choice is saved in the browser. Shown with a text QR and the Lime preset.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qrcraft-mobile.webp",
+          "title": "On a phone",
+          "caption": "The same tool on a phone, stacked in one column: the preview and download buttons come first, the settings follow.",
+          "device": "mobile"
+        },
+        {
+          "image": "/assets/projects/qrcraft-mobile-editor.webp",
+          "title": "Editor on a phone",
+          "caption": "Content types and the eight presets wrap into large, easy-to-tap chips.",
+          "device": "mobile"
+        }
+      ]
+    },
+    {
+      "name": "QR Mandiri",
+      "slug": "qr-mandiri",
+      "category": "Banking utility",
+      "summary": "Create Livin' by Mandiri referral and campaign QR codes in three steps: pick a generator, enter your code, share. One at a time or in bulk from a CSV.",
+      "status": "live",
+      "href": "https://qrmandiri.prcuisa.com",
+      "domain": "qrmandiri.prcuisa.com",
+      "image": "/assets/projects/qr-mandiri-landing.webp",
+      "accent": "teal",
+      "size": "half",
+      "platforms": "Web app",
+      "highlights": [
+        "20 generators in three steps: choose a generator, fill in your code, share",
+        "Product referrals: MGM, Valas, MTR, investment, credit card, deposits, current accounts, KASBN, Next-G and gold savings",
+        "Business and campaign links: custom bmri.id shortlinks or a direct referral",
+        "Deeplinks to Livin' features: KKB, KPR, Livin' Food, Sukha, Merchant Sukha and Livin' Loyalty",
+        "QR with the Livin' logo, ready to share or download at 1024 px",
+        "Bulk generate from a CSV (up to 500 rows) and download everything as a ZIP"
+      ],
+      "seoTitle": "QR Mandiri — Livin' Referral QR Generator",
+      "seoDescription": "Create Livin' by Mandiri referral QR codes in three steps: pick a product, enter your referral code and share the QR.",
+      "keywords": [
+        "QR referral Livin Mandiri",
+        "QR generator Mandiri",
+        "kode referral Livin",
+        "QR Mandiri",
+        "referral Mandiri"
+      ],
+      "screens": [
+        {
+          "image": "/assets/projects/qr-mandiri-landing.webp",
+          "title": "Home",
+          "caption": "20 generators, a three-step guide and a sample Livin' QR card, with bulk CSV generation right below.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-pilih.webp",
+          "title": "Step 1 — choose a generator",
+          "caption": "Ten referral generators per Livin' product: MGM, Valas, MTR, investment, credit card, deposits, current accounts, KASBN, Next-G and gold savings.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-campaign.webp",
+          "title": "Business & campaign",
+          "caption": "Referral Shortlink with a custom bmri.id link, or Referral Direct without one, next to the Livin' feature deeplinks.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-deeplink.webp",
+          "title": "Livin' feature deeplinks",
+          "caption": "QRs that open a screen inside Livin': KKB, KPR and Livin' Food, Sukha and Merchant Sukha, and Livin' Loyalty pages.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-isi-data.webp",
+          "title": "Step 2 — fill in the data",
+          "caption": "One short form per generator. For MGM: a code that starts with \"MGM\" and an optional 5-digit branch code, checked as you type.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-hasil.webp",
+          "title": "Step 3 — QR ready",
+          "caption": "The QR with the Livin' logo and its link, ready to share or download.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-bulk.webp",
+          "title": "Bulk generate via CSV",
+          "caption": "Pick a generator, download its template and upload a CSV of up to 500 rows. Every row is checked before the QRs are made.",
+          "device": "desktop"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-mobile.webp",
+          "title": "On a phone",
+          "caption": "The hero and stats come first, then the sample QR card, all in one column.",
+          "device": "mobile"
+        },
+        {
+          "image": "/assets/projects/qr-mandiri-mobile-isi.webp",
+          "title": "Form on a phone",
+          "caption": "The same short form, with large fields and buttons for one hand.",
+          "device": "mobile"
+        }
+      ]
+    }
+  ]
+}

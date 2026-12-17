@@ -1,0 +1,77 @@
+---
+title: How to write on the PRCUISA blog
+excerpt: >-
+  A quick tour of the article editor in PRCUISA Studio: headings, images,
+  tables, code, callouts, videos, buttons and raw HTML. Delete this guide once
+  you have published your first article.
+draft: true
+publishedAt: 2026-12-03
+featured: false
+tags:
+  - Guide
+  - Studio
+---
+This article is a **draft**, so it only shows up in the Studio and when you run the site locally. Use it as a cheat sheet, then delete it or untick **Draft** to publish it.
+
+## Writing and formatting
+
+Type like you would in a document. Select text to make it **bold**, *italic*, ~~struck through~~, `inline code` or a [link](https://prcuisa.com). Markdown shortcuts work too: `##` starts a heading, `-` a list, `>` a quote.
+
+- Bullet lists for loose points
+- Numbered lists for steps
+- Drag an image straight into the editor to upload it
+
+> Good articles answer one question well. Start with the answer, then show the work.
+
+### Headings build the table of contents
+
+Every **Heading 2** and **Heading 3** appears in the “On this page” box next to the article, so readers can jump around.
+
+## Code and tables
+
+```ts
+const greeting = (name: string) => `Hello, ${name}!`;
+```
+
+{% table %}
+- Block
+- Where to find it
+---
+- Table
+- Toolbar → table icon
+---
+- Code block
+- Toolbar → code icon, or type three backticks
+---
+- Divider
+- Toolbar → horizontal rule
+{% /table %}
+
+## Extra blocks
+
+Press the **+** button in the toolbar to insert these:
+
+{% callout tone="tip" title="Callout" %}
+Use a callout for tips, notes, warnings or anything readers must not miss.
+{% /callout %}
+
+{% button label="Visit PRCUISA" href="/" /%}
+
+{% html
+   code="<div style=\"padding:16px;border-radius:12px;border:1px dashed #009aa5;text-align:center\">This box is raw HTML. Paste embed codes, iframes or custom markup in an <strong>HTML</strong> block.</div>" /%}
+
+## Affiliate products
+
+Insert an **Affiliate product** block, add a photo, price and why you recommend it, then paste your Tokopedia and Shopee affiliate links. Leave a link empty to hide that button.
+
+{% product
+   name="Example product"
+   price="Rp 249.000"
+   description="Replace this with a product you actually use, and paste your own affiliate links."
+   badge="Best pick"
+   tokopedia="https://tokopedia.link/example"
+   shopee="https://s.shopee.co.id/example" /%}
+
+Plain links to Tokopedia or Shopee in the text are marked as affiliate links too, and the article shows a short disclosure at the top.
+
+Add a **YouTube video** block and paste a link to embed a video the same way.

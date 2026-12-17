@@ -1,0 +1,74 @@
+---
+title: 'Studi kasus: membangun PRCUISA IDE, editor ala VS Code untuk iPad'
+article: code-case-study
+excerpt: >-
+  Cerita di balik Code: lingkungan coding yang jalan sepenuhnya di browser,
+  dengan Monaco, dev server di service worker, terminal virtual, AI agent dan
+  GitHub, jadi iPad atau HP sudah cukup untuk menulis dan merilis kode.
+seoTitle: 'Studi Kasus Code: IDE ala VS Code yang Jalan di Browser'
+seoDescription: >-
+  Cara PRCUISA IDE dibangun: editor Monaco, dev server di service worker dengan
+  JSX dan TypeScript, shell virtual, Pyodide, AI agent dan sinkron GitHub.
+---
+**PRCUISA IDE** (Webcode by Prcuisa Labs) adalah editor ala VS Code yang hidup sepenuhnya di browser. Dibuat supaya iPad, bahkan HP, sudah cukup untuk menulis, menjalankan dan memublikasikan kode. Begini cara membangunnya.
+
+![PRCUISA IDE dengan editor kode, pratinjau langsung dan terminal berdampingan](/assets/projects/code-editor.webp)
+
+## Masalahnya
+
+Belajar coding masih mengasumsikan punya laptop. Banyak pelajar dan pembuat yang justru punya iPad atau HP, dan editor berbasis browser yang ada sering butuh akun, container di server atau koneksi yang stabil. Saya mau sesuatu yang di-install seperti aplikasi, jalan offline, tapi tetap terasa seperti editor sungguhan.
+
+## Tujuan
+
+- **Tanpa install** dan tanpa akun: buka situsnya, tambahkan ke Home Screen.
+- **Proyek tersimpan di perangkat** (IndexedDB), jadi tetap jalan tanpa internet.
+- **Utamakan sentuhan, ramah keyboard:** nyaman pakai jari, cepat pakai Magic Keyboard.
+- **Alur kerja sungguhan:** preview, terminal, bantuan AI dan GitHub, bukan sekadar kotak teks.
+
+## Arsitektur
+
+![Layar sambutan PRCUISA IDE](/assets/projects/code-welcome.webp)
+
+| Bagian | Cara kerjanya |
+|---|---|
+| Editor | **Monaco**, mesin di balik VS Code, dengan Emmet, Prettier dan 9 tema |
+| Live preview | **Dev server kecil di dalam service worker**: path absolut, import tanpa ekstensi, banyak halaman; JSX, TSX dan TypeScript ditranspile langsung dan paket npm diambil dari esm.sh |
+| Terminal | Shell virtual `psh` yang bekerja di file proyek: `ls`, `grep`, `sed`, pipe dan redirect, plus `node`, `python` lewat Pyodide, `npm` dan `git` |
+| AI agent | Pakai key sendiri: gratis (Gemini, Groq, OpenRouter, Mistral, Ollama) atau berbayar (Claude, OpenAI, DeepSeek). Agent mengedit file, menjalankan preview dan memperbaiki error konsol, dan semua perubahan bisa di-undo |
+| GitHub | Login device-flow atau token; clone, diff, commit dan push, pull dengan 3-way merge, publish ke GitHub Pages |
+| Sisi server | Hanya fungsi kecil di Vercel: relay login GitHub dan fallback CORS untuk penyedia AI dengan daftar host yang diizinkan. API key tidak disimpan |
+| Aplikasi | PWA yang di-build dengan esbuild, dengan notifikasi update dan catatan rilis dari tiap PR yang digabung |
+
+## Bagian tersulit
+
+### Dev server tanpa server
+
+Preview proyek front-end modern biasanya butuh Node. Di sini service worker mencegat request dari frame preview, membaca file dari IndexedDB, mentranspile JSX dan TypeScript dengan transformer cepat di browser dan menulis ulang bare import ke esm.sh. Bagi kode yang di-preview, rasanya seperti dev server biasa.
+
+### Mengedit pakai jari
+
+Monaco dibuat untuk mouse. Di layar sentuh, memilih tag atau blok itu menyiksa, jadi editor diberi toolbar sendiri: undo dan redo, pilih baris, pilih tag atau blok (melebar tiap diketuk), pilih semua, salin, potong, duplikat dan tempel. Satu baris tombol simbol ada di atas keyboard layar: kurung, tanda kutip, tab dan panah.
+
+![PRCUISA IDE di HP](/assets/projects/code-mobile.webp)
+
+### Satu tata letak, tiga ukuran layar
+
+Di iPad dan laptop, preview terbuka di samping editor. Di HP keduanya bergantian, navigasi pindah ke bawah dan sidebar jadi layar penuh. Ada pengaturan untuk memilih cara preview dibuka.
+
+## Yang sudah jadi
+
+- Monaco dengan IntelliSense untuk HTML, CSS, JS dan TS, multi-kursor, Quick Open dan command palette.
+- Live preview dengan ukuran perangkat, konsol dan overlay error.
+- Terminal dengan Node, Python dan npm, plus cari dan ganti di banyak file.
+- AI agent dengan banyak penyedia, integrasi GitHub dan template proyek.
+- Bisa di-install, jalan offline, gratis di [code.prcuisa.com](https://code.prcuisa.com).
+
+## Pelajaran
+
+1. **Service worker itu runtime yang mumpuni.** Bisa sekaligus jadi file server, pintu depan transpiler dan cache offline.
+2. **Sentuhan butuh kontrol sendiri.** Shortcut tidak membantu kalau tidak ada keyboard; alat seleksi sekali ketuk yang membantu.
+3. **Jaga server tetap tipis.** Dengan penyimpanan di perangkat dan key di tangan pengguna, backend cukup me-relay apa yang tidak bisa dilakukan browser.
+
+{% button label="Buka PRCUISA IDE" href="https://code.prcuisa.com" /%}
+
+Lihat semua tampilannya di [tur tampilan Code](/blog/code-ui-tour) atau [halaman proyek](/projects/code).

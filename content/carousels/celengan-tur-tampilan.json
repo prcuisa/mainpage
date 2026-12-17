@@ -1,0 +1,106 @@
+{
+  "title": "Celengan — tur tampilan",
+  "project": "celengan",
+  "article": "celengan-ui-tour",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tur tampilan",
+        "heading": "Intip isi Celengan, layar demi layar",
+        "body": "Buku kas keluarga: dari beranda sampai laporan.",
+        "image": "/assets/carousels/celengan-beranda.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "01 · Beranda",
+        "heading": "Semua keuangan keluarga di satu layar",
+        "caption": "Total saldo, pemasukan & pengeluaran bulan ini, dan transaksi yang perlu dicek.",
+        "image": "/assets/carousels/celengan-beranda.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "02 · Catatan",
+        "heading": "Setiap rupiah tercatat dan bisa dicari",
+        "caption": "Saring per anggota, dompet atau kategori. Bisa impor mutasi bank (CSV).",
+        "image": "/assets/carousels/celengan-catatan.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "03 · Anggaran",
+        "heading": "Anggaran per pos, ala amplop",
+        "caption": "Terlihat yang terpakai, sisanya, dan sisa bulan lalu.",
+        "image": "/assets/carousels/celengan-anggaran.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "04 · Tagihan",
+        "heading": "Tagihan berulang, cicilan & utang",
+        "caption": "Jatuh tempo kelihatan, tinggal ketuk Bayar.",
+        "image": "/assets/carousels/celengan-tagihan.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "05 · Target",
+        "heading": "Target tabungan dengan progres",
+        "caption": "Tenggat dan nominal yang perlu disisihkan tiap bulan.",
+        "image": "/assets/carousels/celengan-target.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "06 · Laporan",
+        "heading": "12 bulan dalam satu tampilan",
+        "caption": "Ke mana uang pergi dan siapa yang membelanjakan.",
+        "image": "/assets/carousels/celengan-laporan.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Di HP",
+        "heading": "Pas di genggaman",
+        "caption": "Tab bar di bawah dan tombol besar untuk mencatat transaksi.",
+        "image": "/assets/carousels/celengan-mobile.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Coba tanpa daftar",
+        "body": "Buka mode demo: keluarga contoh dengan data setahun. Tidak ada yang disimpan."
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Coba demo Celengan",
+        "body": "Gratis. Android, iPhone, iPad & PC.",
+        "link": "cashflow.prcuisa.com/?demo"
+      }
+    }
+  ],
+  "caption": "Begini isi Celengan, buku kas keluarga bersama 👀\n\nBeranda, catatan, anggaran, tagihan, target tabungan sampai laporan 12 bulan, semua dalam satu aplikasi. Mau lihat langsung? Ada mode demo tanpa daftar.\n\nGeser untuk tur lengkapnya 👉",
+  "hashtags": [
+    "celengan",
+    "keuangankeluarga",
+    "bukukas",
+    "atururang",
+    "anggaranbulanan",
+    "prcuisa"
+  ]
+}

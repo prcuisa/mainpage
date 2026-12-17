@@ -1,0 +1,79 @@
+{
+  "title": "Cara baca candlestick untuk pemula",
+  "project": "markets",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Edukasi trading",
+        "heading": "Cara baca candlestick dalam 1 menit",
+        "body": "Dasar yang wajib dipahami sebelum melihat chart apa pun.",
+        "art": "/assets/carousels/ill-candlestick-cover.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Bagian candle",
+        "heading": "Satu candle = 4 harga",
+        "points": [
+          "Open: harga saat periode dibuka",
+          "Close: harga saat periode ditutup",
+          "High dan low: harga tertinggi dan terendah (sumbu)",
+          "Badan: jarak antara open dan close"
+        ],
+        "art": "/assets/carousels/ill-candlestick-anatomy.webp"
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "eyebrow": "Warnanya",
+        "heading": "Hijau vs merah",
+        "points": [
+          "Hijau: close di atas open (naik)",
+          "Merah: close di bawah open (turun)",
+          "Sumbu panjang: harga sempat ditolak"
+        ],
+        "art": "/assets/carousels/ill-candlestick-green-red.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Lihat konteksnya",
+        "body": "Satu candle jarang berarti apa-apa sendiri. Perhatikan tren, volume dan timeframe.",
+        "art": "/assets/carousels/ill-candlestick-context.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "warning",
+        "heading": "Bukan saran keuangan",
+        "body": "Konten edukasi. Kripto berisiko tinggi; gunakan exchange terdaftar Bappebti dan jangan pakai uang yang tidak siap hilang.",
+        "art": "/assets/carousels/ill-candlestick-risk.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Latihan baca chart",
+        "body": "Markets: chart, indikator dan Academy untuk belajar.",
+        "link": "markets.prcuisa.com",
+        "art": "/assets/carousels/ill-candlestick-learn.webp"
+      }
+    }
+  ],
+  "caption": "Sebelum belajar indikator apa pun, pahami candlestick dulu: open, close, high, low. Simpan untuk latihan ✍️\n\nKonten edukasi, bukan saran keuangan.",
+  "hashtags": [
+    "belajartrading",
+    "candlestick",
+    "kripto",
+    "edukasikeuangan",
+    "prcuisa"
+  ]
+}

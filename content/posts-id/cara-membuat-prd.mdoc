@@ -1,0 +1,57 @@
+---
+title: 'Cara membuat PRD dengan template gratis'
+article: cara-membuat-prd
+excerpt: >-
+  Tulis PRD satu halaman dengan masalah pengguna, ruang lingkup, kebutuhan yang bisa diuji, dan ukuran sukses. Salin template serta contoh praktisnya.
+seoTitle: 'Cara membuat PRD dengan template gratis'
+seoDescription: >-
+  Tulis PRD satu halaman dengan masalah pengguna, ruang lingkup, kebutuhan yang bisa diuji, dan ukuran sukses. Salin template serta contoh praktisnya.
+---
+Ticket “bikin pengingat tagihan” bisa dibaca berbeda oleh desain, engineering dan support. **Product requirements document (PRD)** membantu tim menyepakati masalah, ruang lingkup, dan cara mengecek hasil sebelum mulai membangun.
+
+![Isi PRD yang bisa diuji. jelaskan masalah, tetapkan tujuan, batasi rilis awal, buat syarat uji, catat keputusan.](/assets/blog/content/info-cara-membuat-prd.webp)
+
+## Jelaskan masalah dan tujuan
+
+- **Pengguna.** Sebutkan siapa yang mengalami masalah. Misalnya, pengguna baru yang sudah membuat tagihan bulanan pertama.
+- **Kondisi.** Jelaskan kapan masalah muncul. Contohnya, pengguna perlu membuka daftar tagihan untuk mengecek tanggal jatuh tempo.
+- **Bukti.** Tautkan catatan wawancara, tiket support atau data yang memang ada. Kalau buktinya belum cukup, tandai asumsi yang perlu diuji.
+- **Tujuan.** Tulis perubahan yang ingin dilihat. Misalnya, pengguna yang memilih menerima pengingat bisa melihat tagihan relevan sebelum jatuh tempo.
+
+Kalau kebutuhan masih diperdebatkan, minta anggota tim menulis ulang tujuan dengan kata-kata mereka sendiri. Bagian yang ditafsirkan berbeda perlu dibereskan sebelum dibawa ke implementasi.
+
+## Tentukan cakupan rilis awal
+
+Untuk contoh pengingat tagihan, rilis pertama bisa mencakup satu pengingat untuk tagihan aktif melalui saluran yang dipilih pengguna. Pengingat berulang, notifikasi ke orang lain dan integrasi kalender bisa masuk daftar **di luar cakupan**. Tulis juga keputusan yang masih menggantung, misalnya zona waktu apa yang digunakan saat pengguna pindah lokasi.
+
+## Tulis syarat yang bisa diuji
+
+1. **Tuliskan kondisi.** Ada tagihan aktif yang belum dibayar, tanggal jatuh temponya tercatat, dan pengguna mengizinkan pengingat.
+2. **Tuliskan tindakan.** Sistem menjadwalkan pengingat sesuai selang waktu yang disepakati untuk rilis awal.
+3. **Tuliskan hasil yang diharapkan.** Pengingat memuat nama tagihan dan membuka detail yang relevan.
+4. **Uji perubahan kondisi.** Kalau tagihan dibayar sebelum waktu kirim, pengingat yang masih terjadwal dibatalkan.
+
+Tentukan satu ukuran sukses. Dalam contoh ini, tim bisa memantau persentase penerima yang membuka detail tagihan lewat pengingat. Tuliskan juga ukuran pembanding, seperti jumlah pengingat ganda, agar efek sampingnya ikut terlihat.
+
+## Salin template PRD
+
+```text
+Judul dan penanggung jawab:
+Masalah pengguna dan bukti:
+Tujuan serta ukuran sukses:
+Termasuk dalam rilis awal:
+Di luar cakupan:
+Kebutuhan dan kriteria penerimaan:
+Asumsi, risiko, dan dependensi:
+Pertanyaan terbuka serta pemilik keputusan:
+```
+
+Isi bagian yang sudah diketahui, tandai pertanyaan terbuka, lalu minta satu orang dari desain dan engineering meninjaunya. Kamu juga bisa membuka PRD Studio untuk melanjutkan draf.
+
+{% button label="Buka PRD Studio" href="https://prd.prcuisa.com" /%}
+
+Saat review, minta pembaca menyebutkan satu hal yang siap dikerjakan dan satu pertanyaan yang menghambat pekerjaan. Catat jawaban beserta tanggal dan siapa yang menentukannya. Beri tenggat untuk keputusan yang terbuka supaya pertanyaan penting tidak terbawa ke tahap implementasi tanpa penanggung jawab.
+
+## Kesimpulan
+
+PRD satu halaman cukup untuk menyepakati masalah, batas pengerjaan dan cara menguji hasil. Perbarui bagian yang berubah setelah tim mengambil keputusan supaya semua orang bisa kembali ke rujukan yang sama.

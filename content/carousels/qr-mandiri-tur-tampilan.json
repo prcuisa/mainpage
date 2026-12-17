@@ -1,0 +1,97 @@
+{
+  "title": "QR Mandiri — tur tampilan",
+  "project": "qr-mandiri",
+  "article": "qr-mandiri-ui-tour",
+  "lang": "id",
+  "accent": "",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tur tampilan",
+        "heading": "QR referral Livin' dalam 3 langkah",
+        "body": "Begini tampilannya dari awal sampai QR jadi.",
+        "image": "/assets/carousels/qr-mandiri-landing.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Langkah 1",
+        "heading": "Pilih generator",
+        "caption": "10 referral produk: MGM, Valas, MTR, investasi, kartu kredit dan lainnya.",
+        "image": "/assets/carousels/qr-mandiri-pilih.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Langkah 2",
+        "heading": "Isi kodemu",
+        "caption": "Format dicek saat mengetik, jadi kode salah langsung ketahuan.",
+        "image": "/assets/carousels/qr-mandiri-isi-data.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Langkah 3",
+        "heading": "QR siap dibagikan",
+        "caption": "Berlogo Livin', tinggal Bagikan atau Download.",
+        "image": "/assets/carousels/qr-mandiri-hasil.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Bisnis & campaign",
+        "heading": "Shortlink bmri.id sendiri",
+        "caption": "Referral Shortlink dengan bmri.id custom, atau Referral Direct.",
+        "image": "/assets/carousels/qr-mandiri-campaign.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Deeplink Livin'",
+        "heading": "Langsung buka fitur di Livin'",
+        "caption": "KKB, KPR, Livin' Food, Sukha, Merchant Sukha dan Livin' Loyalty.",
+        "image": "/assets/carousels/qr-mandiri-deeplink.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Bonus",
+        "heading": "Banyak kode sekaligus",
+        "caption": "Upload CSV sampai 500 baris, cek per baris, unduh ZIP + CSV link.",
+        "image": "/assets/carousels/qr-mandiri-bulk.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "Di HP",
+        "heading": "Tiga langkah, satu tangan",
+        "caption": "Tombol besar, tanpa perlu zoom.",
+        "image": "/assets/carousels/qr-mandiri-mobile.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Bikin QR referral-mu",
+        "body": "Gratis, langsung dari browser.",
+        "link": "qrmandiri.prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Tur tampilan QR Mandiri 🏦\n\n20 generator: referral produk, link bisnis bmri.id, sampai deeplink fitur Livin' seperti Sukha dan Livin' Loyalty. Pilih generator, isi kode, QR berlogo Livin' langsung siap dibagikan. Punya banyak kode? Ada bulk generate via CSV.\n\nAlat independen buatan PRCUISA Labs.",
+  "hashtags": [
+    "livinmandiri",
+    "referral",
+    "qrcode",
+    "mandiri",
+    "prcuisa"
+  ]
+}

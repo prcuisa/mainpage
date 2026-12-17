@@ -1,0 +1,70 @@
+{
+  "title": "HP lama mau direset? Luluskan 5 tes ini dulu",
+  "project": "",
+  "article": "pindah-hp-tes-dulu",
+  "lang": "id",
+  "accent": "electric",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Tips & Trik",
+        "heading": "Jangan reset HP lama dulu",
+        "body": "Sebelum mereset HP lama, uji foto, chat, nomor telepon, akses akun, dan autentikator dari HP baru. Simpan checklist ini untuk hari pindahan.",
+        "art": "/assets/blog/ill-pindah-hp-tes-dulu.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Uji dari HP baru",
+        "caption": "Buka foto dan lampiran lama. Uji nomor, akun dan autentikator.",
+        "art": "/assets/blog/content/ill-pindah-hp-tes-dulu-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Lima tes sebelum reset",
+        "caption": "",
+        "art": "/assets/carousels/info-pindah-hp-tes-dulu-a.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Tahan dulu tombol reset",
+        "body": "Satu tes gagal? Pertahankan akses ke HP lama sampai hasilnya terbukti."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Jika satu tes gagal",
+        "caption": "",
+        "art": "/assets/carousels/info-pindah-hp-tes-dulu-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Simpan untuk hari pindahan",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Foto sudah pindah, tapi kode login masih nyangkut di HP lama? Tes lima hal di carousel ini dari HP baru sebelum reset. Simpan buat hari pindahan, lalu buka urutan lengkapnya lewat tautan di bio.",
+  "hashtags": [
+    "prcuisa",
+    "android",
+    "backup",
+    "hp"
+  ],
+  "linkedin": "",
+  "videoIdea": "Buka dengan jari hampir menekan reset pada HP lama. Potong ke HP baru yang belum bisa login, lalu tampilkan lima kotak tes yang dicentang bertahap."
+}

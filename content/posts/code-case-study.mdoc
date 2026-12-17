@@ -1,0 +1,82 @@
+---
+title: 'Case study: building PRCUISA IDE, a VS Code-style editor for the iPad'
+excerpt: >-
+  How Code was built: a coding environment that runs entirely in the browser,
+  with Monaco, a service-worker dev server, a virtual terminal, an AI coding
+  agent and GitHub, so an iPad or phone is enough to write and ship code.
+draft: false
+publishedAt: '2026-12-09'
+featured: false
+cover: /assets/blog/ill-code-case-study.webp
+coverAlt: A tablet on a stand showing code on one side and a live web preview on the other
+tags:
+  - Code
+  - Case study
+  - Build log
+seoTitle: 'Code Case Study: A VS Code-Style IDE That Runs in the Browser'
+seoDescription: >-
+  How PRCUISA IDE was built: Monaco editor, a service-worker dev server with
+  JSX and TypeScript, a virtual shell, Pyodide, an AI agent and GitHub sync.
+---
+**PRCUISA IDE** (Webcode by Prcuisa Labs) is a VS Code-style editor that lives entirely in the browser. It was built so that an iPad, or even a phone, is enough to write, run and publish code. This is how it came together.
+
+![PRCUISA IDE with the code editor, live preview and terminal side by side](/assets/projects/code-editor.webp)
+
+## The problem
+
+Learning to code still assumes a laptop. Plenty of students and builders have an iPad or a phone instead, and the browser-based editors that exist often need an account, a server-side container or a steady connection. I wanted something that installs like an app, works offline, and still feels like a real editor.
+
+## Goals
+
+- **Nothing to install** and no account required: open the site, add it to the Home Screen.
+- **Projects stay on the device** (IndexedDB), so it works without internet.
+- **Touch first, keyboard friendly:** usable with fingers, and fast with a Magic Keyboard.
+- **A real workflow:** preview, terminal, AI help and GitHub, not just a text box.
+
+## Architecture
+
+![PRCUISA IDE welcome screen](/assets/projects/code-welcome.webp)
+
+| Piece | How it works |
+|---|---|
+| Editor | **Monaco**, the engine behind VS Code, with Emmet, Prettier and 9 themes |
+| Live preview | A small **development server inside the service worker**: absolute paths, imports without extensions, several pages; JSX, TSX and TypeScript are transpiled on the fly and npm packages come from esm.sh |
+| Terminal | A virtual shell, `psh`, working on the project files: `ls`, `grep`, `sed`, pipes and redirects, plus `node`, `python` through Pyodide, `npm` and `git` |
+| AI agent | Bring your own key: free tiers (Gemini, Groq, OpenRouter, Mistral, Ollama) or paid (Claude, OpenAI, DeepSeek). The agent edits files, runs the preview and fixes console errors, and every change can be undone |
+| GitHub | Device-flow login or a token; clone, diff, commit and push, pull with a 3-way merge, publish to GitHub Pages |
+| Server side | Only small Vercel functions: the GitHub login relay and a CORS fallback for AI providers with an allow-list of hosts. API keys are not stored |
+| App | A PWA built with esbuild, with update notices and release notes from every merged PR |
+
+## The hard parts
+
+### A dev server with no server
+
+Previewing a modern front-end project normally needs Node. Here the service worker intercepts requests from the preview frame, reads files from IndexedDB, transpiles JSX and TypeScript with a fast in-browser transformer and rewrites bare imports to esm.sh. To the code being previewed it looks like a normal dev server.
+
+### Editing with fingers
+
+Monaco is built for a mouse. On a touch screen, selecting a tag or a block is painful, so the editor got its own toolbar: undo and redo, select line, select tag or block (wider on each tap), select all, copy, cut, duplicate and paste. A row of symbol keys sits above the on-screen keyboard: brackets, quotes, tab and arrows.
+
+![PRCUISA IDE on a phone](/assets/projects/code-mobile.webp)
+
+### One layout, three screen sizes
+
+On an iPad and a laptop the preview opens next to the editor. On a phone they take turns, navigation moves to the bottom and the sidebar goes full screen. A setting lets each person choose how the preview starts.
+
+## What shipped
+
+- Monaco with IntelliSense for HTML, CSS, JS and TS, multi-cursor, Quick Open and a command palette.
+- Live preview with device sizes, a console and an error overlay.
+- Terminal with Node, Python and npm, plus search and replace across files.
+- AI agent with many providers, GitHub integration and project templates.
+- Installable, offline, and free at [code.prcuisa.com](https://code.prcuisa.com).
+
+## What I learned
+
+1. **The service worker is a capable runtime.** It can act as a file server, a transpiler front end and an offline cache at once.
+2. **Touch needs its own controls.** Shortcuts don't help when there is no keyboard; one-tap selection tools do.
+3. **Keep the server thin.** With storage on the device and keys in the user's hands, the backend only needs to relay what the browser cannot do itself.
+
+{% button label="Open PRCUISA IDE" href="https://code.prcuisa.com" /%}
+
+See every screen in the [Code UI tour](/blog/code-ui-tour) or the [project page](/projects/code).

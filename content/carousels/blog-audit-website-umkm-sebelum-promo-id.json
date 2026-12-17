@@ -1,0 +1,74 @@
+{
+  "title": "Mau sebar link promo? Uji dulu jalur belinya di HP",
+  "project": "",
+  "article": "audit-website-umkm-sebelum-promo",
+  "lang": "id",
+  "accent": "electric",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "Website & hosting",
+        "heading": "Tombol pesannya benar-benar jalan?",
+        "body": "Uji link promo dari HP pelanggan. Periksa harga, stok, ongkir, tombol pesan, dan balasan chat dengan satu simulasi sebelum memulai promosi.",
+        "art": "/assets/blog/ill-audit-website-umkm-sebelum-promo.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Mulai dari link di bio",
+        "caption": "Buka sebagai pengunjung dan lihat penawaran yang muncul.",
+        "art": "/assets/blog/content/ill-audit-website-umkm-sebelum-promo-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Uji seperti calon pembeli",
+        "caption": "",
+        "art": "/assets/carousels/info-audit-website-umkm-sebelum-promo-a.webp"
+      }
+    },
+    {
+      "discriminant": "steps",
+      "value": {
+        "eyebrow": "Website & hosting",
+        "heading": "Kirim satu pesanan uji",
+        "steps": [
+          "Pilih varian yang sama",
+          "Baca ongkir dan stok",
+          "Pastikan admin membalas"
+        ]
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Kalau uji terhenti",
+        "caption": "",
+        "art": "/assets/carousels/info-audit-website-umkm-sebelum-promo-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Tes dari HP pelanggan",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Link promo siap disebar? Coba perjalanan pembeli dari bio sampai chat masuk, lalu cek harga, stok dan biaya kirim yang terlihat. Simpan alur uji sebelum kampanye berikutnya.",
+  "hashtags": [
+    "prcuisa",
+    "umkm",
+    "website",
+    "promosi"
+  ],
+  "linkedin": "",
+  "videoIdea": "Rekam layar demo dari bio sampai chat. Tampilkan salah satu harga yang berbeda dari katalog, lalu perlihatkan versi sesudah tiga layar disamakan."
+}

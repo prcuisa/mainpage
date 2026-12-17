@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "label": "Projects",
+      "href": "/#projects",
+      "external": false
+    },
+    {
+      "label": "Disciplines",
+      "href": "/#disciplines",
+      "external": false
+    },
+    {
+      "label": "Experiments",
+      "href": "/#experiments",
+      "external": false
+    },
+    {
+      "label": "About",
+      "href": "/#about",
+      "external": false
+    },
+    {
+      "label": "Blog",
+      "href": "/blog",
+      "external": false
+    },
+    {
+      "label": "CV",
+      "href": "https://cv.prcuisa.com",
+      "external": true
+    },
+    {
+      "label": "Support",
+      "href": "/#support",
+      "external": false
+    }
+  ]
+}

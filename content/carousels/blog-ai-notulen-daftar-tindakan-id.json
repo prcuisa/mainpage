@@ -1,0 +1,70 @@
+{
+  "title": "Notulen AI kelihatan rapi? Cek siapa harus melakukan apa",
+  "project": "",
+  "article": "ai-notulen-daftar-tindakan",
+  "lang": "id",
+  "accent": "violet",
+  "slides": [
+    {
+      "discriminant": "cover",
+      "value": {
+        "eyebrow": "AI & produktivitas",
+        "heading": "Rapat selesai, siapa kerjain apa?",
+        "body": "Ubah catatan rapat menjadi daftar tindakan dengan AI, cek pemilik dan tenggat dari sumber, dan tandai informasi yang belum dikonfirmasi.",
+        "art": "/assets/blog/ill-ai-notulen-daftar-tindakan.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Pisahkan tugas dari pembahasan",
+        "caption": "Satu baris perlu tindakan dan bukti dari catatan.",
+        "art": "/assets/blog/content/ill-ai-notulen-daftar-tindakan-detail.webp"
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Satu tindakan, empat kolom",
+        "caption": "",
+        "art": "/assets/carousels/info-ai-notulen-daftar-tindakan-a.webp"
+      }
+    },
+    {
+      "discriminant": "note",
+      "value": {
+        "tone": "tip",
+        "heading": "Tandai “belum jelas”",
+        "body": "PIC dan tenggat yang belum diputuskan perlu konfirmasi dari tim."
+      }
+    },
+    {
+      "discriminant": "image",
+      "value": {
+        "eyebrow": "",
+        "heading": "Dari catatan ke tindakan",
+        "caption": "",
+        "art": "/assets/carousels/info-ai-notulen-daftar-tindakan-b.webp"
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "heading": "Salin prompt dan coba",
+        "body": "Langkah lengkap dan contoh ada di artikel.",
+        "link": "prcuisa.com"
+      }
+    }
+  ],
+  "caption": "Ringkasan rapat bisa rapi tapi masih bikin tim bingung mulai dari mana. Coba format tindakan, PIC, tenggat, dan bukti. Simpan template promptnya dari artikel di bio.",
+  "hashtags": [
+    "prcuisa",
+    "ai",
+    "notulen",
+    "produktivitas"
+  ],
+  "linkedin": "",
+  "videoIdea": "Perlihatkan potongan catatan fiktif yang cuma menyebut “cek dulu”. Bandingkan tebakan yang kelihatan lengkap dengan tabel yang menandai PIC belum jelas."
+}
