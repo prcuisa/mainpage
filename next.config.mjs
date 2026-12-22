@@ -31,14 +31,12 @@ const nextConfig = {
    * Limited to this host so it can never loop if the project is served from prcuisa.com.
    */
   async redirects() {
-    return [
-      {
-        source: "/",
-        has: [{ type: "host", value: "x.prcuisa.com" }],
-        destination: "https://prcuisa.com",
-        permanent: false,
-      },
-    ];
+    return ["/", "/index", "/index.html"].map((source) => ({
+      source,
+      has: [{ type: "host", value: "x.prcuisa.com" }],
+      destination: "https://prcuisa.com",
+      permanent: false,
+    }));
   },
   async rewrites() {
     const legacyPages = [
