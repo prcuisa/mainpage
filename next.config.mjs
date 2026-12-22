@@ -26,6 +26,20 @@ const nextConfig = {
   },
   /** Lint runs locally before each change; skipping it keeps the deploy build short. Types are still checked. */
   eslint: { ignoreDuringBuilds: true },
+  /**
+   * x.prcuisa.com only hosts the tools and old pages; its homepage goes to the main site.
+   * Limited to this host so it can never loop if the project is served from prcuisa.com.
+   */
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "x.prcuisa.com" }],
+        destination: "https://prcuisa.com",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     const legacyPages = [
       "/index",

@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Twibbon On Leave / Block Leave</title>
+  <style>
+    :root {
+      --bg-app: #07131e;
+      --bg-panel: #0d1f30;
+      --bg-card: #11283d;
+      --bg-input: #081624;
+      --border: rgba(227, 179, 76, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --gold: #e3b34c;
+      --gold-light: #f6dc93;
+      --gold-dark: #a67c22;
+      --danger: #f87171;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Main Split Layout */
+    .app-layout {
+      display: flex;
+      flex: 1;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar: Scrollable Control Panel */
+    .sidebar {
+      width: 400px;
+      min-width: 340px;
+      max-width: 440px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .sidebar-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, rgba(227, 179, 76, 0.12), transparent);
+    }
+
+    .sidebar-header h1 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.3px;
+    }
+
+    .sidebar-header p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .sidebar-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Scrollbar styling */
+    .sidebar-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .sidebar-content::-webkit-scrollbar-thumb {
+      background: rgba(227, 179, 76, 0.3);
+      border-radius: 99px;
+    }
+
+    /* Control Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(227, 179, 76, 0.2);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      margin-right: 6px;
+    }
+
+    .card-title-left {
+      display: flex;
+      align-items: center;
+    }
+
+    /* Form Elements */
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .val-badge {
+      color: var(--gold-light);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: #1d3c58;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 2px solid var(--bg-panel);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 2px solid var(--bg-panel);
+      cursor: pointer;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .color-meta {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.72rem;
+    }
+
+    .color-meta span:first-child {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .color-meta span:last-child {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+
+    /* Preset Buttons */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: #14324d;
+    }
+
+    .preset-btn.active {
+      border-color: var(--gold);
+      background: rgba(227, 179, 76, 0.14);
+    }
+
+    .preset-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed rgba(227, 179, 76, 0.45);
+      border-radius: 10px;
+      padding: 16px 12px;
+      text-align: center;
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: block;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--gold-light);
+      background: rgba(227, 179, 76, 0.08);
+    }
+
+    .dropzone-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .dropzone-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .photo-info {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+    }
+
+    .photo-info.visible {
+      display: flex;
+    }
+
+    .photo-info span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #cbd5e1;
+    }
+
+    .btn-link-danger {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Checkbox Row */
+    .toggle-box {
+      background: var(--bg-input);
+      border: 1px solid rgba(227, 179, 76, 0.22);
+      border-radius: 9px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(227, 179, 76, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(227, 179, 76, 0.35);
+    }
+
+    .status-pill.auto-hidden {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    /* Right Area: Large Centered Live Preview */
+    .preview-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px;
+      gap: 16px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(227, 179, 76, 0.06), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(176, 30, 38, 0.09), transparent 45%);
+    }
+
+    .preview-topbar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    .preview-topbar .title {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .preview-topbar .hint {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Subtle checkerboard behind canvas so transparency is visible */
+    .canvas-wrapper {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      background-color: #162433;
+      background-image:
+        linear-gradient(45deg, #213448 25%, transparent 25%),
+        linear-gradient(-45deg, #213448 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #213448 75%),
+        linear-gradient(-45deg, transparent 75%, #213448 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 0 11px, 11px -11px, -11px 0;
+    }
+
+    #twibbonCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #twibbonCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Export Buttons */
+    .export-row {
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 12px 16px;
+      border-radius: 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.15s, background 0.15s;
+      border: none;
+      text-align: center;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #07131e;
+      box-shadow: 0 8px 20px rgba(227, 179, 76, 0.24);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #17344f;
+    }
+
+    .export-tip {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 540px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #12293e;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 900px) {
+      .app-layout {
+        flex-direction: column-reverse;
+        height: auto;
+        overflow: visible;
+      }
+      .sidebar {
+        width: 100%;
+        max-width: none;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        height: auto;
+      }
+      .sidebar-content {
+        overflow-y: visible;
+      }
+      .preview-area {
+        padding: 16px;
+      }
+      .export-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- PANEL KONTROL (KIRI) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Generator Twibbon On Leave</h1>
+        <p>Buat frame Block Leave / Cuti siap pakai tanpa aplikasi tambahan.</p>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- 1. Preset Tema -->
+        <section class="card">
+          <div class="card-title">
+            <span class="card-title-left"><span class="step-badge">1</span>Pilih Tema Warna</span>
+          </div>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn active" data-preset="royal">
+              <span class="preset-swatch" style="background: linear-gradient(135deg, #b01e26 50%, #0d1f30 50%);"></span>
+              Royal Crimson &amp; Gold
+            </button>
+            <button type="button" class="preset-btn" data-preset="navy">
+              <span class="preset-swatch" style="background: linear-gradient(135deg, #003d79 50%, #002d5a 50%);"></span>
+              Mandiri Navy &amp; Gold
+            </button>
+            <button type="button" class="preset-btn" data-preset="emerald">
+              <span class="preset-swatch" style="background: linear-gradient(135deg, #126146 50%, #0d2b22 50%);"></span>
+              Emerald &amp; Gold
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Foto -->
+        <section class="card">
+          <div class="card-title">
+            <span class="card-title-left"><span class="step-badge">2</span>Unggah &amp; Atur Foto</span>
+            <button type="button" id="btnResetPhoto" class="btn-ghost">Reset Foto</button>
+          </div>
+
+          <label for="photoInput" id="dropZone" class="dropzone">
+            <div class="dropzone-title">Klik atau tarik foto ke sini</div>
+            <div class="dropzone-sub">JPG, PNG, WebP (diproses lokal di browser)</div>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+          </label>
+
+          <div id="photoInfo" class="photo-info">
+            <span id="photoFileName">foto.jpg</span>
+            <button type="button" id="btnRemovePhoto" class="btn-link-danger">Hapus</button>
+          </div>
+
+          <div>
+            <label class="field-label" for="inputZoom">
+              <span>Zoom Foto</span>
+              <span class="val-badge" id="valZoom">100%</span>
+            </label>
+            <input type="range" id="inputZoom" min="0.5" max="3" step="0.02" value="1" />
+          </div>
+        </section>
+
+        <!-- 3. Teks Melengkung Atas -->
+        <section class="card">
+          <div class="card-title">
+            <span class="card-title-left"><span class="step-badge">3</span>Teks Melengkung Atas</span>
+          </div>
+
+          <div>
+            <label class="field-label" for="inputTopText">Teks Atas</label>
+            <input type="text" id="inputTopText" value="BLOCK LEAVE UNTIL 5 JANUARI 2027" placeholder="Contoh: BLOCK LEAVE UNTIL 5 JANUARI 2027" />
+          </div>
+
+          <div>
+            <label class="field-label" for="inputTopSize">
+              <span>Ukuran Huruf Atas</span>
+              <span class="val-badge" id="valTopSize">54 px</span>
+            </label>
+            <input type="range" id="inputTopSize" min="32" max="74" step="1" value="54" />
+          </div>
+
+          <label class="color-row" for="inputTopColor">
+            <input type="color" id="inputTopColor" value="#f6dc93" />
+            <div class="color-meta">
+              <span>Warna Teks Atas</span>
+              <span id="valTopColor">#f6dc93</span>
+            </div>
+          </label>
+        </section>
+
+        <!-- 4. Teks Melengkung Bawah & Ukiran -->
+        <section class="card">
+          <div class="card-title">
+            <span class="card-title-left"><span class="step-badge">4</span>Teks Bawah &amp; Ukiran</span>
+            <span id="filigreeBadge" class="status-pill">Ukiran aktif</span>
+          </div>
+
+          <div>
+            <label class="field-label" for="inputBottomText">Teks Bawah (Opsional)</label>
+            <input type="text" id="inputBottomText" value="" placeholder="Kosongkan untuk tampilkan ukiran penuh" />
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="inputBottomSize">
+                <span>Ukuran Huruf</span>
+                <span class="val-badge" id="valBottomSize">44 px</span>
+              </label>
+              <input type="range" id="inputBottomSize" min="26" max="68" step="1" value="44" />
+            </div>
+            <div>
+              <label class="field-label" for="inputBottomRadius">
+                <span>Jarak / Radius</span>
+                <span class="val-badge" id="valBottomRadius">0 px</span>
+              </label>
+              <input type="range" id="inputBottomRadius" min="-28" max="28" step="1" value="0" />
+            </div>
+          </div>
+
+          <label class="color-row" for="inputBottomColor">
+            <input type="color" id="inputBottomColor" value="#f6dc93" />
+            <div class="color-meta">
+              <span>Warna Teks Bawah</span>
+              <span id="valBottomColor">#f6dc93</span>
+            </div>
+          </label>
+
+          <!-- Pengaturan Anti-Bentrok Ukiran Bawah -->
+          <div class="toggle-box">
+            <label class="check-label">
+              <input type="checkbox" id="toggleForceFiligree" />
+              <span>Tampilkan Ukiran Bawah (Paksa)</span>
+            </label>
+
+            <div>
+              <label class="field-label" for="inputFiligreeOpacity">
+                <span>Opacity Ukiran Bawah</span>
+                <span class="val-badge" id="valFiligreeOpacity">100%</span>
+              </label>
+              <input type="range" id="inputFiligreeOpacity" min="0" max="1" step="0.05" value="1" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Opsi Latar Luar -->
+        <section class="card">
+          <div class="card-title">
+            <span class="card-title-left"><span class="step-badge">5</span>Opsi Latar Luar</span>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="toggleTransparentOuter" />
+            <span>Buat Sudut Luar Transparan (Stiker Lingkaran)</span>
+          </label>
+        </section>
+      </div>
+    </aside>
+
+    <!-- AREA PRATINJAU LIVE (KANAN) -->
+    <main class="preview-area">
+      <div class="preview-topbar">
+        <span class="title">Live Preview (1080 × 1080)</span>
+        <span class="hint">Geser foto langsung di canvas</span>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="twibbonCanvas" width="1080" height="1080"></canvas>
+      </div>
+
+      <div class="export-row">
+        <button type="button" id="btnDownloadFull" class="btn-primary">
+          Download Twibbon (PNG)
+        </button>
+        <button type="button" id="btnDownloadFrame" class="btn-secondary">
+          Download Frame Kosong (Transparan)
+        </button>
+      </div>
+
+      <p class="export-tip">
+        Gunakan <strong>Download Frame Kosong (Transparan)</strong> untuk mendapatkan lubang tengah transparan yang bisa dipakai ulang di Canva atau Photoshop.
+      </p>
+    </main>
+  </div>
+
+  <div id="toast">Berhasil!</div>
+
+  <script>
+    (function () {
+      const CANVAS_SIZE = 1080;
+      const CENTER = CANVAS_SIZE / 2;
+      const OUTER_RING_R = 524;
+      const INNER_HOLE_R = 420;
+      const TEXT_ARC_R = 472;
+
+      const PRESETS = {
+        royal: {
+          bgColor: '#0d1f30',
+          ringColor: '#b01e26',
+          goldColor: '#e3b34c'
+        },
+        navy: {
+          bgColor: '#002d5a',
+          ringColor: '#003d79',
+          goldColor: '#f0c05a'
+        },
+        emerald: {
+          bgColor: '#0d2b22',
+          ringColor: '#126146',
+          goldColor: '#e3b34c'
+        }
+      };
+
+      const state = {
+        bgColor: PRESETS.royal.bgColor,
+        ringColor: PRESETS.royal.ringColor,
+        goldColor: PRESETS.royal.goldColor,
+        image: null,
+        zoom: 1,
+        offsetX: 0,
+        offsetY: 0,
+        topText: 'BLOCK LEAVE UNTIL 5 JANUARI 2027',
+        topSize: 54,
+        topColor: '#f6dc93',
+        bottomText: '',
+        bottomSize: 44,
+        bottomRadius: 0,
+        bottomColor: '#f6dc93',
+        forceFiligree: false,
+        filigreeOpacity: 1,
+        transparentOuter: false
+      };
+
+      const canvas = document.getElementById('twibbonCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function adjustHex(hex, amount) {
+        let col = hex.replace('#', '');
+        if (col.length === 3) {
+          col = col.split('').map(c => c + c).join('');
+        }
+        const num = parseInt(col, 16);
+        const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0xff) + amount));
+        const b = Math.min(255, Math.max(0, (num & 0xff) + amount));
+        return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
+
+      function createGoldGradient(targetCtx, x0, y0, x1, y1) {
+        const g = targetCtx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, adjustHex(state.goldColor, -42));
+        g.addColorStop(0.28, adjustHex(state.goldColor, 40));
+        g.addColorStop(0.55, state.goldColor);
+        g.addColorStop(0.8, adjustHex(state.goldColor, 48));
+        g.addColorStop(1, adjustHex(state.goldColor, -48));
+        return g;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function drawOuterBackground(targetCtx) {
+        targetCtx.save();
+        targetCtx.fillStyle = state.bgColor;
+        targetCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+        const vig = targetCtx.createRadialGradient(CENTER, CENTER, INNER_HOLE_R, CENTER, CENTER, CANVAS_SIZE * 0.72);
+        vig.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
+        vig.addColorStop(0.65, 'rgba(0, 0, 0, 0.16)');
+        vig.addColorStop(1, 'rgba(0, 0, 0, 0.48)');
+        targetCtx.fillStyle = vig;
+        targetCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+        targetCtx.strokeStyle = 'rgba(255,255,255,0.035)';
+        targetCtx.lineWidth = 2;
+        const corners = [[0, 0], [CANVAS_SIZE, 0], [0, CANVAS_SIZE], [CANVAS_SIZE, CANVAS_SIZE]];
+        corners.forEach(([cx, cy]) => {
+          for (let r = 90; r <= 250; r += 40) {
+            targetCtx.beginPath();
+            targetCtx.arc(cx, cy, r, 0, Math.PI * 2);
+            targetCtx.stroke();
+          }
+        });
+        targetCtx.restore();
+      }
+
+      function drawPlaceholder(targetCtx) {
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER, INNER_HOLE_R + 2, 0, Math.PI * 2);
+        targetCtx.clip();
+
+        const bgGrad = targetCtx.createRadialGradient(CENTER, CENTER - 70, 50, CENTER, CENTER, INNER_HOLE_R + 20);
+        bgGrad.addColorStop(0, '#fff5d6');
+        bgGrad.addColorStop(0.6, '#edd087');
+        bgGrad.addColorStop(1, '#c69942');
+        targetCtx.fillStyle = bgGrad;
+        targetCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+        targetCtx.save();
+        targetCtx.translate(CENTER, CENTER);
+        targetCtx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+        for (let i = 0; i < 16; i++) {
+          targetCtx.rotate(Math.PI / 8);
+          targetCtx.beginPath();
+          targetCtx.moveTo(0, 0);
+          targetCtx.lineTo(-20, -INNER_HOLE_R - 20);
+          targetCtx.lineTo(20, -INNER_HOLE_R - 20);
+          targetCtx.closePath();
+          targetCtx.fill();
+        }
+        targetCtx.restore();
+
+        // Silhouette avatar
+        targetCtx.fillStyle = 'rgba(13, 31, 48, 0.22)';
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER - 60, 88, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER + 240, 210, Math.PI, Math.PI * 2);
+        targetCtx.fill();
+
+        targetCtx.fillStyle = 'rgba(13, 31, 48, 0.78)';
+        targetCtx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        targetCtx.textAlign = 'center';
+        targetCtx.textBaseline = 'middle';
+        targetCtx.fillText('Unggah Foto di Panel Kiri', CENTER, CENTER + 185);
+        targetCtx.restore();
+      }
+
+      function drawUserPhoto(targetCtx) {
+        if (!state.image) {
+          drawPlaceholder(targetCtx);
+          return;
+        }
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER, INNER_HOLE_R + 2, 0, Math.PI * 2);
+        targetCtx.clip();
+
+        targetCtx.fillStyle = state.bgColor;
+        targetCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+        const img = state.image;
+        const holeDia = INNER_HOLE_R * 2;
+        const baseScale = Math.max(holeDia / img.width, holeDia / img.height);
+        const scale = baseScale * state.zoom;
+        const w = img.width * scale;
+        const h = img.height * scale;
+        const x = CENTER - w / 2 + state.offsetX;
+        const y = CENTER - h / 2 + state.offsetY;
+
+        targetCtx.drawImage(img, x, y, w, h);
+        targetCtx.restore();
+      }
+
+      function drawGoldStar(targetCtx, cx, cy, outerR, innerR) {
+        targetCtx.save();
+        targetCtx.translate(cx, cy);
+        targetCtx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (Math.PI / 5) * i - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) targetCtx.moveTo(x, y);
+          else targetCtx.lineTo(x, y);
+        }
+        targetCtx.closePath();
+
+        targetCtx.shadowColor = 'rgba(0,0,0,0.5)';
+        targetCtx.shadowBlur = 7;
+        targetCtx.shadowOffsetY = 2;
+        targetCtx.fillStyle = createGoldGradient(targetCtx, -outerR, -outerR, outerR, outerR);
+        targetCtx.fill();
+
+        targetCtx.shadowColor = 'transparent';
+        targetCtx.lineWidth = 1.5;
+        targetCtx.strokeStyle = adjustHex(state.goldColor, -65);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function drawBottomFiligree(targetCtx, opacity) {
+        if (opacity <= 0) return;
+        targetCtx.save();
+        targetCtx.globalAlpha = opacity;
+        targetCtx.translate(CENTER, CENTER);
+
+        const goldGrad = createGoldGradient(targetCtx, -400, 320, 400, 520);
+        targetCtx.strokeStyle = goldGrad;
+        targetCtx.fillStyle = goldGrad;
+        targetCtx.lineCap = 'round';
+        targetCtx.lineJoin = 'round';
+        targetCtx.shadowColor = 'rgba(0,0,0,0.45)';
+        targetCtx.shadowBlur = 5;
+        targetCtx.shadowOffsetY = 2;
+
+        [1, -1].forEach(dir => {
+          targetCtx.save();
+          targetCtx.scale(dir, 1);
+
+          targetCtx.beginPath();
+          targetCtx.moveTo(0, TEXT_ARC_R - 25);
+          targetCtx.quadraticCurveTo(18, TEXT_ARC_R, 0, TEXT_ARC_R + 26);
+          targetCtx.quadraticCurveTo(-18, TEXT_ARC_R, 0, TEXT_ARC_R - 25);
+          targetCtx.fill();
+
+          const scrollAngles = [0.16, 0.34, 0.52, 0.70, 0.88, 1.06, 1.24];
+          scrollAngles.forEach((angOffset, idx) => {
+            const baseAngle = Math.PI / 2 - angOffset;
+            const bx = Math.cos(baseAngle) * TEXT_ARC_R;
+            const by = Math.sin(baseAngle) * TEXT_ARC_R;
+
+            targetCtx.save();
+            targetCtx.translate(bx, by);
+            targetCtx.rotate(baseAngle + Math.PI / 2);
+
+            const sf = 1 - idx * 0.055;
+            targetCtx.scale(sf, sf);
+
+            targetCtx.lineWidth = 4;
+            targetCtx.beginPath();
+            targetCtx.moveTo(-40, 5);
+            targetCtx.bezierCurveTo(-22, -26, 15, -22, 32, 4);
+            targetCtx.bezierCurveTo(44, 18, 24, 30, 14, 16);
+            targetCtx.stroke();
+
+            targetCtx.lineWidth = 2.8;
+            targetCtx.beginPath();
+            targetCtx.arc(-8, 4, 10, Math.PI * 0.1, Math.PI * 1.45);
+            targetCtx.stroke();
+
+            targetCtx.beginPath();
+            targetCtx.arc(26, -13, 4.2, 0, Math.PI * 2);
+            targetCtx.fill();
+
+            targetCtx.restore();
+          });
+
+          targetCtx.restore();
+        });
+
+        targetCtx.restore();
+      }
+
+      function drawCleanBottomBorder(targetCtx) {
+        targetCtx.save();
+        targetCtx.translate(CENTER, CENTER);
+        const goldGrad = createGoldGradient(targetCtx, -400, 320, 400, 520);
+        targetCtx.strokeStyle = goldGrad;
+        targetCtx.lineWidth = 2.6;
+        targetCtx.beginPath();
+        targetCtx.arc(0, 0, OUTER_RING_R - 24, Math.PI * 0.14, Math.PI * 0.86);
+        targetCtx.stroke();
+        targetCtx.beginPath();
+        targetCtx.arc(0, 0, INNER_HOLE_R + 24, Math.PI * 0.14, Math.PI * 0.86);
+        targetCtx.stroke();
+        targetCtx.restore();
+      }
+
+      function drawCurvedText(targetCtx, text, isTop) {
+        const clean = text.trim();
+        if (!clean) return;
+
+        const fontSize = isTop ? state.topSize : state.bottomSize;
+        const arcR = isTop ? TEXT_ARC_R : TEXT_ARC_R + state.bottomRadius;
+        const color = isTop ? state.topColor : state.bottomColor;
+        const letterSpacing = 3;
+
+        targetCtx.save();
+        targetCtx.font = `800 ${fontSize}px Georgia, "Times New Roman", serif`;
+        targetCtx.textAlign = 'center';
+        targetCtx.textBaseline = 'middle';
+
+        const chars = Array.from(clean);
+        const widths = chars.map(ch => targetCtx.measureText(ch).width);
+        const totalWidth = widths.reduce((a, b) => a + b, 0) + letterSpacing * (chars.length - 1);
+        const totalAngle = totalWidth / arcR;
+
+        let currentAngle = isTop
+          ? -Math.PI / 2 - totalAngle / 2
+          : Math.PI / 2 + totalAngle / 2;
+
+        chars.forEach((ch, i) => {
+          const w = widths[i];
+          const spanAngle = (w + letterSpacing) / arcR;
+          const halfW = (w / 2) / arcR;
+          const angle = isTop ? currentAngle + halfW : currentAngle - halfW;
+
+          targetCtx.save();
+          targetCtx.translate(
+            CENTER + Math.cos(angle) * arcR,
+            CENTER + Math.sin(angle) * arcR
+          );
+          targetCtx.rotate(isTop ? angle + Math.PI / 2 : angle - Math.PI / 2);
+
+          targetCtx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+          targetCtx.shadowBlur = 7;
+          targetCtx.shadowOffsetY = 3;
+
+          targetCtx.lineWidth = 4;
+          targetCtx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+          targetCtx.strokeText(ch, 0, 0);
+
+          targetCtx.fillStyle = color;
+          targetCtx.fillText(ch, 0, 0);
+          targetCtx.restore();
+
+          currentAngle += isTop ? spanAngle : -spanAngle;
+        });
+
+        targetCtx.restore();
+      }
+
+      function drawFrame(targetCtx) {
+        targetCtx.save();
+
+        // Main circular ring (donut)
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER, OUTER_RING_R - 7, 0, Math.PI * 2, false);
+        targetCtx.arc(CENTER, CENTER, INNER_HOLE_R + 7, 0, Math.PI * 2, true);
+        targetCtx.closePath();
+
+        const ringGrad = targetCtx.createRadialGradient(CENTER, CENTER, INNER_HOLE_R, CENTER, CENTER, OUTER_RING_R);
+        ringGrad.addColorStop(0, adjustHex(state.ringColor, -42));
+        ringGrad.addColorStop(0.28, adjustHex(state.ringColor, 18));
+        ringGrad.addColorStop(0.55, state.ringColor);
+        ringGrad.addColorStop(0.86, adjustHex(state.ringColor, -14));
+        ringGrad.addColorStop(1, adjustHex(state.ringColor, -46));
+        targetCtx.fillStyle = ringGrad;
+        targetCtx.fill();
+
+        // Gold borders
+        const goldGrad = createGoldGradient(targetCtx, 0, 0, CANVAS_SIZE, CANVAS_SIZE);
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER, OUTER_RING_R - 5, 0, Math.PI * 2);
+        targetCtx.lineWidth = 14;
+        targetCtx.strokeStyle = goldGrad;
+        targetCtx.stroke();
+
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER, OUTER_RING_R - 16, 0, Math.PI * 2);
+        targetCtx.lineWidth = 2.4;
+        targetCtx.strokeStyle = adjustHex(state.goldColor, 40);
+        targetCtx.stroke();
+
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER, INNER_HOLE_R + 5, 0, Math.PI * 2);
+        targetCtx.lineWidth = 14;
+        targetCtx.strokeStyle = goldGrad;
+        targetCtx.stroke();
+
+        targetCtx.beginPath();
+        targetCtx.arc(CENTER, CENTER, INNER_HOLE_R + 16, 0, Math.PI * 2);
+        targetCtx.lineWidth = 2.4;
+        targetCtx.strokeStyle = adjustHex(state.goldColor, 40);
+        targetCtx.stroke();
+
+        // Side stars
+        drawGoldStar(targetCtx, CENTER - TEXT_ARC_R, CENTER, 21, 9);
+        drawGoldStar(targetCtx, CENTER + TEXT_ARC_R, CENTER, 21, 9);
+
+        // Bottom filigree vs clean border logic
+        const hasBottomText = state.bottomText.trim().length > 0;
+        if (!hasBottomText) {
+          drawBottomFiligree(targetCtx, state.filigreeOpacity);
+        } else if (state.forceFiligree) {
+          drawBottomFiligree(targetCtx, state.filigreeOpacity);
+        } else {
+          drawCleanBottomBorder(targetCtx);
+        }
+
+        // Curved texts
+        drawCurvedText(targetCtx, state.topText, true);
+        if (hasBottomText) {
+          drawCurvedText(targetCtx, state.bottomText, false);
+        }
+
+        targetCtx.restore();
+      }
+
+      function render(targetCtx, frameOnly) {
+        targetCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+        if (!state.transparentOuter) {
+          drawOuterBackground(targetCtx);
+        }
+
+        if (frameOnly) {
+          targetCtx.save();
+          targetCtx.globalCompositeOperation = 'destination-out';
+          targetCtx.beginPath();
+          targetCtx.arc(CENTER, CENTER, INNER_HOLE_R + 1, 0, Math.PI * 2);
+          targetCtx.fill();
+          targetCtx.restore();
+        } else {
+          drawUserPhoto(targetCtx);
+        }
+
+        drawFrame(targetCtx);
+      }
+
+      function updateUIAndRender() {
+        document.getElementById('valZoom').textContent = Math.round(state.zoom * 100) + '%';
+        document.getElementById('valTopSize').textContent = state.topSize + ' px';
+        document.getElementById('valTopColor').textContent = state.topColor;
+        document.getElementById('valBottomSize').textContent = state.bottomSize + ' px';
+        document.getElementById('valBottomRadius').textContent = state.bottomRadius + ' px';
+        document.getElementById('valBottomColor').textContent = state.bottomColor;
+        document.getElementById('valFiligreeOpacity').textContent = Math.round(state.filigreeOpacity * 100) + '%';
+
+        const badge = document.getElementById('filigreeBadge');
+        const hasBottomText = state.bottomText.trim().length > 0;
+        if (hasBottomText && !state.forceFiligree) {
+          badge.textContent = 'Auto-hide (bersih)';
+          badge.classList.add('auto-hidden');
+        } else if (hasBottomText && state.forceFiligree) {
+          badge.textContent = 'Dipaksa tampil';
+          badge.classList.remove('auto-hidden');
+        } else {
+          badge.textContent = 'Ukiran aktif';
+          badge.classList.remove('auto-hidden');
+        }
+
+        render(ctx, false);
+      }
+
+      // Preset selector
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.bgColor = p.bgColor;
+          state.ringColor = p.ringColor;
+          state.goldColor = p.goldColor;
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          updateUIAndRender();
+        });
+      });
+
+      // Photo upload
+      function handleFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Pilih file gambar (JPG, PNG, WebP).');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            state.image = img;
+            state.zoom = 1;
+            state.offsetX = 0;
+            state.offsetY = 0;
+            document.getElementById('inputZoom').value = 1;
+            document.getElementById('photoFileName').textContent = file.name;
+            document.getElementById('photoInfo').classList.add('visible');
+            updateUIAndRender();
+            showToast('Foto dimuat! Geser langsung di canvas.');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('photoInput').addEventListener('change', e => {
+        if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      const dropZone = document.getElementById('dropZone');
+      ['dragenter', 'dragover'].forEach(ev => {
+        dropZone.addEventListener(ev, e => {
+          e.preventDefault();
+          dropZone.classList.add('dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(ev => {
+        dropZone.addEventListener(ev, e => {
+          e.preventDefault();
+          dropZone.classList.remove('dragover');
+        });
+      });
+      dropZone.addEventListener('drop', e => {
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      document.getElementById('btnRemovePhoto').addEventListener('click', () => {
+        state.image = null;
+        document.getElementById('photoInput').value = '';
+        document.getElementById('photoInfo').classList.remove('visible');
+        updateUIAndRender();
+      });
+
+      document.getElementById('btnResetPhoto').addEventListener('click', () => {
+        state.zoom = 1;
+        state.offsetX = 0;
+        state.offsetY = 0;
+        document.getElementById('inputZoom').value = 1;
+        updateUIAndRender();
+      });
+
+      // Drag on canvas to pan photo
+      let dragging = false;
+      let startX = 0, startY = 0, origOffX = 0, origOffY = 0;
+
+      function toCanvasPt(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (clientX - rect.left) * (CANVAS_SIZE / rect.width),
+          y: (clientY - rect.top) * (CANVAS_SIZE / rect.height)
+        };
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        if (!state.image) return;
+        dragging = true;
+        canvas.setPointerCapture(e.pointerId);
+        const pt = toCanvasPt(e.clientX, e.clientY);
+        startX = pt.x;
+        startY = pt.y;
+        origOffX = state.offsetX;
+        origOffY = state.offsetY;
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!dragging || !state.image) return;
+        const pt = toCanvasPt(e.clientX, e.clientY);
+        state.offsetX = Math.max(-500, Math.min(500, origOffX + (pt.x - startX)));
+        state.offsetY = Math.max(-500, Math.min(500, origOffY + (pt.y - startY)));
+        render(ctx, false);
+      });
+
+      canvas.addEventListener('pointerup', e => {
+        dragging = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      // Bind inputs
+      document.getElementById('inputZoom').addEventListener('input', e => {
+        state.zoom = parseFloat(e.target.value);
+        updateUIAndRender();
+      });
+      document.getElementById('inputTopText').addEventListener('input', e => {
+        state.topText = e.target.value;
+        updateUIAndRender();
+      });
+      document.getElementById('inputTopSize').addEventListener('input', e => {
+        state.topSize = parseFloat(e.target.value);
+        updateUIAndRender();
+      });
+      document.getElementById('inputTopColor').addEventListener('input', e => {
+        state.topColor = e.target.value;
+        updateUIAndRender();
+      });
+      document.getElementById('inputBottomText').addEventListener('input', e => {
+        state.bottomText = e.target.value;
+        updateUIAndRender();
+      });
+      document.getElementById('inputBottomSize').addEventListener('input', e => {
+        state.bottomSize = parseFloat(e.target.value);
+        updateUIAndRender();
+      });
+      document.getElementById('inputBottomRadius').addEventListener('input', e => {
+        state.bottomRadius = parseFloat(e.target.value);
+        updateUIAndRender();
+      });
+      document.getElementById('inputBottomColor').addEventListener('input', e => {
+        state.bottomColor = e.target.value;
+        updateUIAndRender();
+      });
+      document.getElementById('toggleForceFiligree').addEventListener('change', e => {
+        state.forceFiligree = e.target.checked;
+        updateUIAndRender();
+      });
+      document.getElementById('inputFiligreeOpacity').addEventListener('input', e => {
+        state.filigreeOpacity = parseFloat(e.target.value);
+        updateUIAndRender();
+      });
+      document.getElementById('toggleTransparentOuter').addEventListener('change', e => {
+        state.transparentOuter = e.target.checked;
+        updateUIAndRender();
+      });
+
+      // Export PNG
+      function downloadPNG(frameOnly) {
+        const out = document.createElement('canvas');
+        out.width = CANVAS_SIZE;
+        out.height = CANVAS_SIZE;
+        render(out.getContext('2d'), frameOnly);
+
+        const slug = (state.topText || 'on-leave')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '')
+          .slice(0, 40) || 'on-leave';
+
+        const a = document.createElement('a');
+        a.download = frameOnly ? `frame-kosong-${slug}.png` : `twibbon-${slug}.png`;
+        a.href = out.toDataURL('image/png');
+        a.click();
+
+        showToast(frameOnly ? 'Frame kosong transparan berhasil diunduh!' : 'Twibbon PNG berhasil diunduh!');
+      }
+
+      document.getElementById('btnDownloadFull').addEventListener('click', () => downloadPNG(false));
+      document.getElementById('btnDownloadFrame').addEventListener('click', () => downloadPNG(true));
+
+      // Immediate render on load
+      window.addEventListener('DOMContentLoaded', updateUIAndRender);
+      window.addEventListener('load', updateUIAndRender);
+      updateUIAndRender();
+    })();
+  </script>
+</body>
+</html>
